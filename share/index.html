@@ -115,7 +115,7 @@
       overflow: hidden;
       pointer-events: none;
       z-index: 0;
-      background: #101013;
+      background: #121215;
     }
 
     .bg-layer {
@@ -129,7 +129,7 @@
     }
 
     .bg-layer.fallback-blur {
-      filter: blur(44px) saturate(1.45) brightness(0.75);
+      filter: blur(44px) saturate(1.45) brightness(0.78);
       inset: -20%;
     }
 
@@ -140,7 +140,7 @@
     .bg-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(10, 10, 12, 0.28) 0%, rgba(10, 10, 12, 0.48) 55%, rgba(10, 10, 12, 0.72) 100%);
+      background: linear-gradient(180deg, rgba(10, 10, 12, 0.28) 0%, rgba(10, 10, 12, 0.42) 55%, rgba(10, 10, 12, 0.62) 100%);
     }
 
     .app-shell {
@@ -175,10 +175,6 @@
       backdrop-filter: blur(16px) saturate(130%);
       -webkit-backdrop-filter: blur(16px) saturate(130%);
       z-index: 5;
-    }
-
-    .sb-mobile-only {
-      display: none;
     }
 
     .sb-btn {
@@ -545,7 +541,7 @@
       height: var(--playbar-h);
       flex-shrink: 0;
       width: 100%;
-      border-radius: 14px;
+      border-radius: 12px;
       display: grid;
       grid-template-columns: minmax(180px, 1fr) minmax(360px, 580px) minmax(160px, 1fr);
       align-items: center;
@@ -883,11 +879,11 @@
 
     @media (max-width: 780px) {
       :root {
-        --playbar-h: 62px;
+        --playbar-h: 64px;
       }
 
-      .bg-scrim {
-        background: linear-gradient(180deg, rgba(14, 14, 16, 0.14) 0%, rgba(14, 14, 16, 0.65) 42%, rgba(14, 14, 16, 0.95) 68%, #0e0e10 100%);
+      .sidebar {
+        display: none;
       }
 
       .app-shell {
@@ -895,12 +891,7 @@
         gap: 8px;
       }
 
-      .workspace {
-        display: contents;
-      }
-
       .main-view {
-        order: 1;
         padding: calc(12px + env(safe-area-inset-top)) 6px 16px 6px;
       }
 
@@ -908,14 +899,14 @@
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        margin-bottom: 6px;
+        margin-bottom: 8px;
       }
 
       .mobile-back-btn {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.09);
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--surface-1);
         color: var(--text-primary);
         display: inline-flex;
         align-items: center;
@@ -935,16 +926,15 @@
       }
 
       .hero-cover-wrap {
-        width: 196px;
-        height: 196px;
-        border-radius: 14px;
-        box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48);
+        width: 188px;
+        height: 188px;
+        border-radius: 10px;
       }
 
       .hero-info-col {
         align-items: center;
         width: 100%;
-        gap: 5px;
+        gap: 6px;
       }
 
       .hero-title {
@@ -983,8 +973,8 @@
       }
 
       .btn-play-pill {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
         padding: 0;
         border-radius: 8px;
         background: transparent;
@@ -997,8 +987,8 @@
       }
 
       .btn-play-pill svg {
-        width: 21px;
-        height: 21px;
+        width: 20px;
+        height: 20px;
       }
 
       #heroPlayText {
@@ -1006,14 +996,15 @@
       }
 
       .circle-btn {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
         background: transparent;
         color: var(--text-secondary);
       }
 
       .circle-btn.active {
-        background: rgba(255, 255, 255, 0.12);
+        background: var(--surface-2);
         color: var(--text-primary);
       }
 
@@ -1021,13 +1012,14 @@
         order: 10;
         flex-basis: 100%;
         height: 0;
+        border-radius: 8px;
         transition: height 0.22s var(--ease), opacity 0.2s var(--ease), padding 0.22s var(--ease), margin 0.22s var(--ease);
       }
 
       .inline-search-wrap.open {
         width: 100%;
         height: 38px;
-        padding: 0 14px;
+        padding: 0 12px;
         margin-top: 4px;
       }
 
@@ -1038,7 +1030,7 @@
       .track-row {
         background: transparent;
         padding: 6px 4px;
-        border-radius: 10px;
+        border-radius: 8px;
         gap: 10px;
       }
 
@@ -1048,13 +1040,13 @@
 
       .track-row:active,
       .track-row.playing {
-        background: rgba(255, 255, 255, 0.06);
+        background: var(--surface-1);
       }
 
       .row-cover {
-        width: 46px;
-        height: 46px;
-        border-radius: 7px;
+        width: 44px;
+        height: 44px;
+        border-radius: 6px;
       }
 
       .row-title {
@@ -1090,7 +1082,6 @@
       }
 
       .playbar {
-        order: 2;
         position: relative;
         height: var(--playbar-h);
         display: flex;
@@ -1098,8 +1089,8 @@
         justify-content: space-between;
         padding: 0 8px 0 9px;
         gap: 8px;
-        border-radius: 14px;
-        background: rgba(34, 34, 38, 0.9);
+        border-radius: 10px;
+        background: var(--panel-bg);
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
         overflow: hidden;
@@ -1116,7 +1107,7 @@
         order: 1;
         width: 44px;
         height: 44px;
-        border-radius: 8px;
+        border-radius: 6px;
       }
 
       .pb-meta {
@@ -1195,41 +1186,8 @@
         background: rgba(255, 255, 255, 0.14);
       }
 
-      .sidebar {
-        order: 3;
-        width: 100%;
-        height: 58px;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-around;
-        padding: 0 10px;
-        border-radius: 20px;
-        background: rgba(24, 24, 28, 0.94);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-      }
-
-      .sb-logo {
-        display: none;
-      }
-
-      .sb-mobile-only {
-        display: flex;
-      }
-
-      .sb-btn {
-        width: 44px;
-        height: 40px;
-        border-radius: 12px;
-      }
-
-      .sb-btn.sb-home-active {
-        background: rgba(255, 255, 255, 0.1);
-        color: var(--text-primary);
-      }
-
       .toast {
-        bottom: calc(var(--playbar-h) + 84px + env(safe-area-inset-bottom));
+        bottom: calc(var(--playbar-h) + 20px + env(safe-area-inset-bottom));
       }
     }
   </style>
@@ -1248,39 +1206,11 @@
           <img src="https://raw.githubusercontent.com/rootscripts/fork/refs/heads/main/riff.svg" alt="Riff">
         </a>
 
-        <a href="https://riff.hs.vc" class="sb-btn sb-mobile-only sb-home-active" title="Riff Home">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M11.3861 2.49523C11.7478 2.20309 12.2522 2.20309 12.6139 2.49523L20.1139 8.55357C20.5177 8.87968 20.75 9.37308 20.75 9.8939V19C20.75 20.2426 19.7426 21.25 18.5 21.25H15.25C14.5596 21.25 14 20.6904 14 20V15.5C14 14.9477 13.5523 14.5 13 14.5H11C10.4477 14.5 10 14.9477 10 15.5V20C10 20.6904 9.44036 21.25 8.75 21.25H5.5C4.25736 21.25 3.25 20.2426 3.25 19V9.8939C3.25 9.37308 3.48231 8.87968 3.88613 8.55357L11.3861 2.49523Z"/>
-          </svg>
-        </a>
-
-        <button class="sb-btn sb-mobile-only" id="btnMobileNavSearch" title="Search">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 2.75C6.66751 2.75 2.75 6.66751 2.75 11.5C2.75 16.3325 6.66751 20.25 11.5 20.25C13.6661 20.25 15.6484 19.4631 17.1774 18.1592L20.4697 21.4515C20.7626 21.7444 21.2374 21.7444 21.5303 21.4515C21.8232 21.1586 21.8232 20.6837 21.5303 20.3908L18.238 17.0985C19.5419 15.5695 20.3288 13.5872 20.3288 11.4212C20.3288 6.58872 16.3325 2.75 11.5 2.75ZM4.25 11.5C4.25 7.49594 7.49594 4.25 11.5 4.25C15.5041 4.25 18.75 7.49594 18.75 11.5C18.75 15.5041 15.5041 18.75 11.5 18.75C7.49594 18.75 4.25 15.5041 4.25 11.5Z"/>
-          </svg>
-        </button>
-
-        <button class="sb-btn sb-mobile-only" id="btnMobileNavOpen" title="Open in Riff">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="6" cy="18" r="3"/>
-            <circle cx="18" cy="16" r="3"/>
-          </svg>
-        </button>
-
         <a href="https://rootless.shit.vc/download/" class="sb-btn" title="Download Riff">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25C12.4142 2.25 12.75 2.58579 12.75 3V13.1893L15.4697 10.4697C15.7626 10.1768 16.2374 10.1768 16.5303 10.4697C16.8232 10.7626 16.8232 11.2374 16.5303 11.5303L12.5303 15.5303C12.2374 15.8232 11.7626 15.8232 11.4697 15.5303L7.46967 11.5303C7.17678 11.2374 7.17678 10.7626 7.46967 10.4697C7.76256 10.1768 8.23744 10.1768 8.53033 10.4697L11.25 13.1893V3C11.25 2.58579 11.5858 2.25 12 2.25ZM3 15.25C3.41421 15.25 3.75 15.5858 3.75 16C3.75 17.6569 5.09315 19 6.75 19H17.25C18.9069 19 20.25 17.6569 20.25 16C20.25 15.5858 20.5858 15.25 21 15.25C21.4142 15.25 21.75 15.5858 21.75 16C21.75 18.4853 19.7353 20.5 17.25 20.5H6.75C4.26472 20.5 2.25 18.4853 2.25 16C2.25 15.5858 2.58579 15.25 3 15.25Z"/>
           </svg>
         </a>
-
-        <button class="sb-btn sb-mobile-only" id="btnMobileNavMore" title="Copy share link">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="5" r="2"/>
-            <circle cx="12" cy="12" r="2"/>
-            <circle cx="12" cy="19" r="2"/>
-          </svg>
-        </button>
       </aside>
 
       <main class="main-view">
@@ -1320,7 +1250,7 @@
                   </button>
 
                   <button class="circle-btn" id="btnHeroShuffle" title="Shuffle">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="1.6">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
                       <path d="M2 17H5.60286C7.26213 17 8.09177 17 8.77953 16.6106C9.46728 16.2212 9.89413 15.5098 10.7478 14.087L13.2522 9.91303C14.1059 8.49021 14.5327 7.7788 15.2205 7.3894C15.9082 7 16.7379 7 18.3971 7H22M20 5L22 7L20 9" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
                       <path d="M2 7H6.66762C7.28299 7 7.59068 7 7.8746 7.05526C8.51417 7.17975 9.09582 7.50908 9.53163 7.99346C9.72509 8.20848 9.88339 8.47232 10.2 9M22 17H17.3324C16.717 17 16.4093 17 16.1254 16.9447C15.4858 16.8202 14.9042 16.4909 14.4684 16.0065C14.2749 15.7915 14.1166 15.5277 13.8 15M20 19L22 17L20 15" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
                     </svg>
@@ -1333,7 +1263,7 @@
                   </button>
 
                   <button class="circle-btn" id="btnHeroMore" title="Copy share link">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                       <circle cx="5" cy="12" r="2"/>
                       <circle cx="12" cy="12" r="2"/>
                       <circle cx="19" cy="12" r="2"/>
@@ -1346,12 +1276,12 @@
                     <input type="text" class="inline-search-input" id="inlineSearchInput" placeholder="Filter track...">
                   </div>
                   <button class="circle-btn" id="btnFilterToggle" title="Search in playlist">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                       <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 2.75C6.66751 2.75 2.75 6.66751 2.75 11.5C2.75 16.3325 6.66751 20.25 11.5 20.25C13.6661 20.25 15.6484 19.4631 17.1774 18.1592L20.4697 21.4515C20.7626 21.7444 21.2374 21.7444 21.5303 21.4515C21.8232 21.1586 21.8232 20.6837 21.5303 20.3908L18.238 17.0985C19.5419 15.5695 20.3288 13.5872 20.3288 11.4212C20.3288 6.58872 16.3325 2.75 11.5 2.75ZM4.25 11.5C4.25 7.49594 7.49594 4.25 11.5 4.25C15.5041 4.25 18.75 7.49594 18.75 11.5C18.75 15.5041 15.5041 18.75 11.5 18.75C7.49594 18.75 4.25 15.5041 4.25 11.5Z"/>
                     </svg>
                   </button>
                   <button class="circle-btn" id="btnSortToggle" title="Sort">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                       <path fill-rule="evenodd" clip-rule="evenodd" d="M17 3.25C17.4142 3.25 17.75 3.58579 17.75 4V17.75L19.4 15.55C19.6485 15.2186 20.1186 15.1515 20.45 15.4C20.7814 15.6485 20.8485 16.1186 20.6 16.45L17.6 20.45C17.4063 20.7083 17.0691 20.8136 16.7628 20.7115C16.4566 20.6094 16.25 20.3228 16.25 20V4C16.25 3.58579 16.5858 3.25 17 3.25ZM7.25 6C7.25 5.58579 7.58579 5.25 8 5.25H13C13.4142 5.25 13.75 5.58579 13.75 6C13.75 6.41421 13.4142 6.75 13 6.75H8C7.58579 6.75 7.25 6.41421 7.25 6ZM5.25 11C5.25 10.5858 5.58579 10.25 6 10.25H13C13.4142 10.25 13.75 10.5858 13.75 11C13.75 11.4142 13.4142 11.75 13 11.75H6C5.58579 11.75 5.25 11.4142 5.25 11ZM3.25 16C3.25 15.5858 3.58579 15.25 4 15.25H13C13.4142 15.25 13.75 15.5858 13.75 16C13.75 16.4142 13.4142 16.75 13 16.75H4C3.58579 16.75 3.25 16.4142 3.25 16Z"/>
                     </svg>
                   </button>
@@ -1694,9 +1624,6 @@
 
     const btnRowLike = document.getElementById('btnRowLike');
     const btnRowMore = document.getElementById('btnRowMore');
-    const btnMobileNavSearch = document.getElementById('btnMobileNavSearch');
-    const btnMobileNavOpen = document.getElementById('btnMobileNavOpen');
-    const btnMobileNavMore = document.getElementById('btnMobileNavMore');
 
     const btnFilterToggle = document.getElementById('btnFilterToggle');
     const inlineSearchWrap = document.getElementById('inlineSearchWrap');
@@ -2131,13 +2058,11 @@
 
     btnHeroOpenRiff.addEventListener('click', openInRiff);
     btnPbLike.addEventListener('click', openInRiff);
-    btnMobileNavOpen.addEventListener('click', openInRiff);
 
     btnHeroMore.addEventListener('click', copyShareLink);
     btnPbMore.addEventListener('click', copyShareLink);
-    btnMobileNavMore.addEventListener('click', copyShareLink);
 
-    function toggleSearchFilter() {
+    btnFilterToggle.addEventListener('click', () => {
       const open = inlineSearchWrap.classList.toggle('open');
       btnFilterToggle.classList.toggle('active', open);
       if (open) {
@@ -2146,15 +2071,6 @@
         inlineSearchInput.value = '';
         trackRow.classList.remove('hidden');
         emptyFilter.classList.remove('show');
-      }
-    }
-
-    btnFilterToggle.addEventListener('click', toggleSearchFilter);
-    btnMobileNavSearch.addEventListener('click', () => {
-      if (!inlineSearchWrap.classList.contains('open')) {
-        toggleSearchFilter();
-      } else {
-        inlineSearchInput.focus();
       }
     });
 
