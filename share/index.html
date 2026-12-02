@@ -15,6 +15,7 @@
   <meta name="twitter:description" id="twDesc" content="Listen on Riff">
   <meta name="twitter:image" id="twImage" content="https://raw.githubusercontent.com/rootscripts/fork/refs/heads/main/riff.svg">
   <meta name="theme-color" content="#0e0e10">
+
   <style>
     @font-face {
       font-family: 'SF Pro Display';
@@ -65,11 +66,10 @@
       font-style: normal;
       font-display: swap;
     }
-  </style>
 
-  <style>
     :root {
       --bg: #0e0e10;
+      --panel-bg: rgba(22, 22, 26, 0.72);
       --surface-1: rgba(255, 255, 255, 0.06);
       --surface-2: rgba(255, 255, 255, 0.11);
       --surface-3: rgba(255, 255, 255, 0.16);
@@ -78,8 +78,8 @@
       --text-muted: rgba(255, 255, 255, 0.44);
       --accent: #ffffff;
       --on-accent: #0e0e10;
-      --sidebar-w: 64px;
-      --playbar-h: 74px;
+      --sidebar-w: 68px;
+      --playbar-h: 82px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -108,55 +108,55 @@
       overflow: hidden;
       pointer-events: none;
       z-index: 0;
-      background: #141417;
+      background: #121215;
     }
 
     .bg-layer {
       position: absolute;
-      inset: -18%;
+      inset: -28%;
       background-size: cover;
       background-position: center;
-      filter: blur(78px) saturate(1.55) brightness(0.76);
+      filter: blur(72px) saturate(1.75) brightness(0.82);
       opacity: 0;
-      transition: opacity 0.9s var(--ease);
+      transition: opacity 0.85s var(--ease);
       will-change: transform;
     }
 
     .bg-layer.ready {
-      opacity: 0.88;
+      opacity: 0.92;
     }
 
     .bg-layer-a {
-      animation: bgDriftA 26s ease-in-out infinite alternate;
+      animation: bgDriftA 18s ease-in-out infinite alternate;
     }
 
     .bg-layer-b {
-      inset: -24%;
-      filter: blur(110px) saturate(1.75) brightness(0.62);
+      inset: -34%;
+      filter: blur(96px) saturate(1.9) brightness(0.7);
       mix-blend-mode: screen;
-      animation: bgDriftB 34s ease-in-out infinite alternate;
+      animation: bgDriftB 24s ease-in-out infinite alternate;
     }
 
     .bg-layer-b.ready {
-      opacity: 0.32;
+      opacity: 0.42;
     }
 
     .bg-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(10, 10, 12, 0.34) 0%, rgba(10, 10, 12, 0.46) 55%, rgba(10, 10, 12, 0.68) 100%);
+      background: linear-gradient(180deg, rgba(10, 10, 12, 0.28) 0%, rgba(10, 10, 12, 0.42) 55%, rgba(10, 10, 12, 0.62) 100%);
     }
 
     @keyframes bgDriftA {
-      0% { transform: translate3d(-3%, -2%, 0) scale(1.14) rotate(0deg); }
-      50% { transform: translate3d(3%, 2%, 0) scale(1.22) rotate(4deg); }
-      100% { transform: translate3d(-2%, 3%, 0) scale(1.16) rotate(-3deg); }
+      0% { transform: translate3d(-7%, -5%, 0) scale(1.18) rotate(-4deg); }
+      50% { transform: translate3d(6%, 5%, 0) scale(1.28) rotate(5deg); }
+      100% { transform: translate3d(-5%, 7%, 0) scale(1.2) rotate(-6deg); }
     }
 
     @keyframes bgDriftB {
-      0% { transform: translate3d(4%, 3%, 0) scale(1.2) rotate(0deg); }
-      50% { transform: translate3d(-4%, -2%, 0) scale(1.28) rotate(-5deg); }
-      100% { transform: translate3d(2%, -4%, 0) scale(1.18) rotate(3deg); }
+      0% { transform: translate3d(8%, 6%, 0) scale(1.24) rotate(5deg); }
+      50% { transform: translate3d(-8%, -5%, 0) scale(1.34) rotate(-6deg); }
+      100% { transform: translate3d(5%, -8%, 0) scale(1.22) rotate(4deg); }
     }
 
     .app-shell {
@@ -166,6 +166,8 @@
       height: 100%;
       display: flex;
       flex-direction: column;
+      padding: 8px 8px 10px 8px;
+      gap: 8px;
     }
 
     .workspace {
@@ -173,6 +175,7 @@
       min-height: 0;
       display: flex;
       width: 100%;
+      gap: 8px;
     }
 
     .sidebar {
@@ -182,14 +185,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 0 18px 0;
+      padding: 16px 0;
+      border-radius: 12px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
       z-index: 5;
     }
 
     .sb-btn {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -209,7 +216,7 @@
     .sb-logo {
       width: 42px;
       height: 42px;
-      border-radius: 12px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -218,8 +225,7 @@
     }
 
     .sb-logo:hover {
-      
-      opacity: 0.92;
+      opacity: 0.88;
     }
 
     .sb-logo img {
@@ -234,8 +240,16 @@
       min-width: 0;
       min-height: 0;
       overflow-y: auto;
-      padding: 28px 36px 28px 18px;
+      padding: 28px 36px 40px 28px;
       scrollbar-width: none;
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0px, #000 22px, #000 calc(100% - 36px), transparent 100%),
+        linear-gradient(to right, transparent 0px, #000 24px, #000 calc(100% - 24px), transparent 100%);
+      mask-image:
+        linear-gradient(to bottom, transparent 0px, #000 22px, #000 calc(100% - 36px), transparent 100%),
+        linear-gradient(to right, transparent 0px, #000 24px, #000 calc(100% - 24px), transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
     }
 
     .main-view::-webkit-scrollbar {
@@ -251,8 +265,8 @@
     }
 
     .circle-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 8px;
       background: var(--surface-1);
       color: var(--text-secondary);
@@ -291,8 +305,8 @@
     }
 
     .hero-cover-wrap {
-      width: 128px;
-      height: 128px;
+      width: 132px;
+      height: 132px;
       border-radius: 10px;
       overflow: hidden;
       background: var(--surface-1);
@@ -343,8 +357,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 24px;
-      padding: 0 10px;
+      height: 26px;
+      padding: 0 11px;
       border-radius: 8px;
       background: var(--surface-1);
       color: var(--text-secondary);
@@ -361,7 +375,7 @@
     }
 
     .btn-play-pill {
-      height: 36px;
+      height: 38px;
       padding: 0 20px 0 16px;
       border-radius: 8px;
       background: var(--accent);
@@ -379,12 +393,11 @@
 
     .btn-play-pill:hover {
       opacity: 0.92;
-      
     }
 
     .btn-play-pill svg {
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       flex-shrink: 0;
     }
 
@@ -400,7 +413,7 @@
       align-items: center;
       background: var(--surface-1);
       border-radius: 8px;
-      height: 34px;
+      height: 36px;
       width: 0;
       opacity: 0;
       overflow: hidden;
@@ -409,7 +422,7 @@
     }
 
     .inline-search-wrap.open {
-      width: 180px;
+      width: 185px;
       opacity: 1;
       padding: 0 12px;
     }
@@ -442,7 +455,7 @@
       justify-content: space-between;
       gap: 14px;
       padding: 8px 16px 8px 10px;
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--surface-1);
       cursor: pointer;
       transition: background-color 0.2s var(--ease);
@@ -469,8 +482,8 @@
     }
 
     .row-cover {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 6px;
       background: var(--surface-2);
       overflow: hidden;
@@ -532,7 +545,7 @@
     .empty-filter {
       display: none;
       padding: 20px 12px;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-muted);
     }
 
@@ -544,14 +557,15 @@
       height: var(--playbar-h);
       flex-shrink: 0;
       width: 100%;
+      border-radius: 14px;
       display: grid;
-      grid-template-columns: minmax(180px, 1fr) minmax(260px, 520px) minmax(160px, 1fr);
+      grid-template-columns: minmax(180px, 1fr) minmax(360px, 580px) minmax(160px, 1fr);
       align-items: center;
-      padding: 0 20px;
+      padding: 0 16px 0 10px;
       gap: 16px;
-      background: rgba(12, 12, 14, 0.42);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
+      background: var(--panel-bg);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
       z-index: 20;
     }
 
@@ -563,8 +577,8 @@
     }
 
     .pb-cover {
-      width: 44px;
-      height: 44px;
+      width: 62px;
+      height: 62px;
       border-radius: 8px;
       background: var(--surface-1);
       overflow: hidden;
@@ -589,7 +603,7 @@
       flex-direction: column;
       gap: 2px;
       min-width: 0;
-      max-width: 200px;
+      max-width: 220px;
     }
 
     .pb-title {
@@ -615,14 +629,14 @@
     .pb-left-actions {
       display: flex;
       align-items: center;
-      gap: 4px;
-      margin-left: 4px;
+      gap: 2px;
+      margin-left: 2px;
     }
 
     .pb-icon-btn {
       position: relative;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 8px;
       background: transparent !important;
       border: none;
@@ -632,7 +646,7 @@
       justify-content: center;
       cursor: pointer;
       text-decoration: none;
-      transition: color 0.18s var(--ease);
+      transition: color 0.16s var(--ease);
     }
 
     .pb-icon-btn:hover {
@@ -678,12 +692,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 10px;
     }
 
     .pb-play-btn {
-      width: 38px;
-      height: 38px;
+      position: relative;
+      width: 48px;
+      height: 48px;
       border-radius: 8px;
       background: transparent !important;
       border: none;
@@ -692,69 +707,97 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: opacity 0.15s var(--ease);
     }
 
     .pb-play-btn:hover {
-      opacity: 0.85;
       background: transparent !important;
+    }
+
+    .play-morph-svg {
+      width: 30px;
+      height: 30px;
+      overflow: visible;
+      pointer-events: none;
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+    }
+
+    .pb-play-btn.is-loading .play-morph-svg {
+      opacity: 0;
+      transform: scale(0.45);
+    }
+
+    .pb-play-btn .pb-spinner {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      opacity: 0;
+      transform: scale(0.5);
+      pointer-events: none;
+      transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+    }
+
+    .pb-play-btn.is-loading .pb-spinner {
+      opacity: 1;
+      transform: scale(1);
     }
 
     .pb-progress-row {
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .pb-time {
       font-size: 12px;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
-      min-width: 32px;
+      min-width: 34px;
     }
 
     .pb-time.right {
       text-align: right;
     }
 
-    .flat-range {
+    .apple-range {
       --p: 0%;
       position: relative;
-      height: 16px;
+      height: 22px;
       flex: 1;
       display: flex;
       align-items: center;
       cursor: pointer;
     }
 
-    .flat-range-track {
+    .apple-range-track {
       position: relative;
       width: 100%;
-      height: 4px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.18);
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.16);
       overflow: hidden;
       pointer-events: none;
-      transition: height 0.15s var(--ease);
+      transition: height 0.16s var(--ease);
     }
 
-    .flat-range:hover .flat-range-track {
-      height: 5px;
+    .apple-range:hover .apple-range-track,
+    .apple-range:active .apple-range-track {
+      height: 11px;
+      border-radius: 5.5px;
     }
 
-    .flat-range-fill {
+    .apple-range-fill {
       position: absolute;
       left: 0;
       top: 0;
       bottom: 0;
       width: var(--p);
       background: #ffffff;
-      border-radius: 8px;
+      border-radius: 0;
     }
 
-    .flat-range input[type="range"] {
+    .apple-range input[type="range"] {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -769,23 +812,47 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 8px;
     }
 
     .pb-vol-wrap {
       display: flex;
       align-items: center;
-      gap: 6px;
-      width: 120px;
+      gap: 8px;
+      width: 126px;
+    }
+
+    .volume-morph .vol-wave {
+      opacity: 1;
+      transform: scale(1);
+      transform-origin: 12px 12px;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+
+    .volume-morph .vol-slash {
+      stroke-dasharray: 32;
+      stroke-dashoffset: 32;
+      opacity: 0;
+      transition: stroke-dashoffset 0.24s var(--ease), opacity 0.18s var(--ease);
+    }
+
+    #btnMute.muted .vol-wave {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    #btnMute.muted .vol-slash {
+      stroke-dashoffset: 0;
+      opacity: 1;
     }
 
     .pb-spinner {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       animation: spin 1s linear infinite;
       fill: none;
       stroke: currentColor;
-      stroke-width: 3;
+      stroke-width: 2.8;
       stroke-linecap: round;
     }
 
@@ -800,12 +867,12 @@
 
     .toast {
       position: fixed;
-      bottom: calc(var(--playbar-h) + 18px);
+      bottom: calc(var(--playbar-h) + 22px);
       left: 50%;
       transform: translate(-50%, 10px);
       padding: 8px 16px;
       border-radius: 8px;
-      background: rgba(24, 24, 28, 0.9);
+      background: rgba(24, 24, 28, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       color: var(--text-primary);
@@ -837,7 +904,7 @@
       }
 
       .main-view {
-        padding: 18px 16px 20px 10px;
+        padding: 18px 16px 24px 12px;
       }
 
       .playlist-hero {
@@ -879,16 +946,16 @@
         top: 0;
         left: 0;
         right: 0;
-        height: 3px;
+        height: 4px;
         gap: 0;
       }
 
-      .flat-range {
+      .apple-range {
         height: 12px;
       }
 
-      .flat-range-track {
-        height: 3px;
+      .apple-range-track {
+        height: 4px;
         border-radius: 0;
       }
     }
@@ -926,12 +993,12 @@
 
               <div class="hero-meta">
                 <h1 class="hero-title" id="heroTitle">Untitled</h1>
-                <div class="hero-stats-pill" id="heroStats">1 tracks • 0 min</div>
+                <div class="hero-stats-pill" id="heroStats">1 track • 1 min</div>
 
                 <div class="hero-actions">
                   <button class="btn-play-pill" id="btnHeroPlay">
                     <svg id="heroPlayIcon" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M21.4086 9.35258C23.5305 10.5065 23.5305 13.4935 21.4086 14.6474L8.59662 21.6145C6.53435 22.736 4 21.2763 4 18.9671L4 5.0329C4 2.72368 6.53435 1.26402 8.59661 2.38548L21.4086 9.35258Z"/>
+                      <path d="M20.4086 9.35258C22.5305 10.5065 22.5305 13.4935 20.4086 14.6474L7.59662 21.6145C5.53435 22.736 3 21.2763 3 18.9671L3 5.0329C3 2.72368 5.53435 1.26402 7.59661 2.38548L20.4086 9.35258Z"/>
                     </svg>
                     <svg id="heroPauseIcon" style="display:none;" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M2 6C2 4.11438 2 3.17157 2.58579 2.58579C3.17157 2 4.11438 2 6 2C7.88562 2 8.82843 2 9.41421 2.58579C10 3.17157 10 4.11438 10 6V18C10 19.8856 10 20.8284 9.41421 21.4142C8.82843 22 7.88562 22 6 22C4.11438 22 3.17157 22 2.58579 21.4142C2 20.8284 2 19.8856 2 18V6Z"/>
@@ -944,19 +1011,20 @@
                   </button>
 
                   <button class="circle-btn" id="btnHeroShuffle" title="Shuffle">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                      <path fill-rule="evenodd" clip-rule="evenodd" d="M16.9697 3.46967C17.2626 3.17678 17.7374 3.17678 18.0303 3.46967L20.5303 5.96967C20.8232 6.26256 20.8232 6.73744 20.5303 7.03033L18.0303 9.53033C17.7374 9.82322 17.2626 9.82322 16.9697 9.53033C16.6768 9.23744 16.6768 8.76256 16.9697 8.46967L18.1893 7.25H16.5C15.1264 7.25 13.9476 8.21942 13.6793 9.56648L12.7897 14.0145C12.3711 16.1076 10.5335 17.6143 8.39913 17.6143H4C3.58579 17.6143 3.25 17.2785 3.25 16.8643C3.25 16.4501 3.58579 16.1143 4 16.1143H8.39913C9.82205 16.1143 11.0471 15.1098 11.3262 13.7145L12.2158 9.26648C12.6344 7.17339 14.472 5.75 16.5 5.75H18.1893L16.9697 4.53033C16.6768 4.23744 16.6768 3.76256 16.9697 3.46967ZM4 5.75C3.58579 5.75 3.25 6.08579 3.25 6.5C3.25 6.91421 3.58579 7.25 4 7.25H7.71769C8.65127 7.25 9.48009 7.84735 9.77531 8.73303L10.2286 10.0928C10.3596 10.4858 10.7844 10.6982 11.1774 10.5672C11.5704 10.4362 11.7828 10.0114 11.6518 9.61844L11.1985 8.25864C10.7016 6.7681 9.30656 5.75 7.71769 5.75H4ZM16.9697 14.4697C17.2626 14.1768 17.7374 14.1768 18.0303 14.4697L20.5303 16.9697C20.8232 17.2626 20.8232 17.7374 20.5303 18.0303L18.0303 20.5303C17.7374 20.8232 17.2626 20.8232 16.9697 20.5303C16.6768 20.2374 16.6768 19.7626 16.9697 19.4697L18.1893 18.25H16.5C15.0512 18.25 13.7647 17.3229 13.3065 15.9484L13.1088 15.3551C12.9778 14.9622 13.1902 14.5374 13.5831 14.4064C13.9761 14.2754 14.4009 14.4878 14.5319 14.8808L14.7296 15.474C14.9839 16.237 15.698 16.75 16.5 16.75H18.1893L16.9697 15.5303C16.6768 15.2374 16.6768 14.7626 16.9697 14.4697Z"/>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                      <path d="M2 17H5.60286C7.26213 17 8.09177 17 8.77953 16.6106C9.46728 16.2212 9.89413 15.5098 10.7478 14.087L13.2522 9.91303C14.1059 8.49021 14.5327 7.7788 15.2205 7.3894C15.9082 7 16.7379 7 18.3971 7H22M20 5L22 7L20 9" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                      <path d="M2 7H6.66762C7.28299 7 7.59068 7 7.8746 7.05526C8.51417 7.17975 9.09582 7.50908 9.53163 7.99346C9.72509 8.20848 9.88339 8.47232 10.2 9M22 17H17.3324C16.717 17 16.4093 17 16.1254 16.9447C15.4858 16.8202 14.9042 16.4909 14.4684 16.0065C14.2749 15.7915 14.1166 15.5277 13.8 15M20 19L22 17L20 15" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
                     </svg>
                   </button>
 
                   <button class="circle-btn" id="btnHeroOpenRiff" title="Open in Riff">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                       <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM12.75 9C12.75 8.58579 12.4142 8.25 12 8.25C11.5858 8.25 11.25 8.58579 11.25 9L11.25 11.25H9C8.58579 11.25 8.25 11.5858 8.25 12C8.25 12.4142 8.58579 12.75 9 12.75H11.25V15C11.25 15.4142 11.5858 15.75 12 15.75C12.4142 15.75 12.75 15.4142 12.75 15L12.75 12.75H15C15.4142 12.75 15.75 12.4142 15.75 12C15.75 11.5858 15.4142 11.25 15 11.25H12.75V9Z"/>
                     </svg>
                   </button>
 
                   <button class="circle-btn" id="btnHeroMore" title="Copy share link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                       <circle cx="5" cy="12" r="2"/>
                       <circle cx="12" cy="12" r="2"/>
                       <circle cx="19" cy="12" r="2"/>
@@ -971,13 +1039,13 @@
                 <input type="text" class="inline-search-input" id="inlineSearchInput" placeholder="Filter track...">
               </div>
               <button class="circle-btn" id="btnFilterToggle" title="Search in playlist">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                   <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 2.75C6.66751 2.75 2.75 6.66751 2.75 11.5C2.75 16.3325 6.66751 20.25 11.5 20.25C13.6661 20.25 15.6484 19.4631 17.1774 18.1592L20.4697 21.4515C20.7626 21.7444 21.2374 21.7444 21.5303 21.4515C21.8232 21.1586 21.8232 20.6837 21.5303 20.3908L18.238 17.0985C19.5419 15.5695 20.3288 13.5872 20.3288 11.4212C20.3288 6.58872 16.3325 2.75 11.5 2.75ZM4.25 11.5C4.25 7.49594 7.49594 4.25 11.5 4.25C15.5041 4.25 18.75 7.49594 18.75 11.5C18.75 15.5041 15.5041 18.75 11.5 18.75C7.49594 18.75 4.25 15.5041 4.25 11.5Z"/>
                 </svg>
               </button>
               <button class="circle-btn" id="btnSortToggle" title="Sort">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.5303 3.46967C16.2374 3.17678 15.7626 3.17678 15.4697 3.46967L12.4697 6.46967C12.1768 6.76256 12.1768 7.23744 12.4697 7.53033C12.7626 7.82322 13.2374 7.82322 13.5303 7.53033L15.25 5.81066V20C15.25 20.4142 15.5858 20.75 16 20.75C16.4142 20.75 16.75 20.4142 16.75 20V5.81066L18.4697 7.53033C18.7626 7.82322 19.2374 7.82322 19.5303 7.53033C19.8232 7.23744 19.8232 6.76256 19.5303 6.46967L16.5303 3.46967ZM4 7.25C3.58579 7.25 3.25 7.58579 3.25 8C3.25 8.41421 3.58579 8.75 4 8.75H10C10.4142 8.75 10.75 8.41421 10.75 8C10.75 7.58579 10.4142 7.25 10 7.25H4ZM4 12.25C3.58579 12.25 3.25 12.5858 3.25 13C3.25 13.4142 3.58579 13.75 4 13.75H8C8.41421 13.75 8.75 13.4142 8.75 13C8.75 12.5858 8.41421 12.25 8 12.25H4ZM4 17.25C3.58579 17.25 3.25 17.5858 3.25 18C3.25 18.4142 3.58579 18.75 4 18.75H6C6.41421 18.75 6.75 18.4142 6.75 18C6.75 17.5858 6.41421 17.25 6 17.25H4Z"/>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M17 3.25C17.4142 3.25 17.75 3.58579 17.75 4V17.75L19.4 15.55C19.6485 15.2186 20.1186 15.1515 20.45 15.4C20.7814 15.6485 20.8485 16.1186 20.6 16.45L17.6 20.45C17.4063 20.7083 17.0691 20.8136 16.7628 20.7115C16.4566 20.6094 16.25 20.3228 16.25 20V4C16.25 3.58579 16.5858 3.25 17 3.25ZM7.25 6C7.25 5.58579 7.58579 5.25 8 5.25H13C13.4142 5.25 13.75 5.58579 13.75 6C13.75 6.41421 13.4142 6.75 13 6.75H8C7.58579 6.75 7.25 6.41421 7.25 6ZM5.25 11C5.25 10.5858 5.58579 10.25 6 10.25H13C13.4142 10.25 13.75 10.5858 13.75 11C13.75 11.4142 13.4142 11.75 13 11.75H6C5.58579 11.75 5.25 11.4142 5.25 11ZM3.25 16C3.25 15.5858 3.58579 15.25 4 15.25H13C13.4142 15.25 13.75 15.5858 13.75 16C13.75 16.4142 13.4142 16.75 13 16.75H4C3.58579 16.75 3.25 16.4142 3.25 16Z"/>
                 </svg>
               </button>
             </div>
@@ -1013,10 +1081,16 @@
         </div>
         <div class="pb-left-actions">
           <button class="pb-icon-btn" id="btnPbLike" title="Open in Riff">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5C12 20.5 3.5 15.2 3.5 8.9C3.5 6.1 5.7 4 8.4 4C10.1 4 11.4 4.9 12 6.1C12.6 4.9 13.9 4 15.6 4C18.3 4 20.5 6.1 20.5 8.9C20.5 15.2 12 20.5 12 20.5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 20.6C11.15 20.6 10.22 19.9 9.15 19.04C6.15 16.66 2.25 14.08 2.25 9.25C2.25 5.95 4.85 3.5 7.95 3.5C9.78 3.5 11.22 4.38 12 5.65C12.78 4.38 14.22 3.5 16.05 3.5C19.15 3.5 21.75 5.95 21.75 9.25C21.75 14.08 17.85 16.66 14.85 19.04C13.78 19.9 12.85 20.6 12 20.6Z"/>
+            </svg>
           </button>
           <button class="pb-icon-btn" id="btnPbMore" title="Copy share link">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 12C7 13.1046 6.10457 14 5 14C3.89543 14 3 13.1046 3 12C3 10.8954 3.89543 10 5 10C6.10457 10 7 10.8954 7 12Z"/>
+              <path d="M14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12Z"/>
+              <path d="M21 12C21 13.1046 20.1046 14 19 14C17.8954 14 17 13.1046 17 12C17 10.8954 17.8954 10 19 10C20.1046 10 21 10.8954 21 12Z"/>
+            </svg>
           </button>
         </div>
       </div>
@@ -1024,35 +1098,48 @@
       <div class="pb-center">
         <div class="pb-controls">
           <button class="pb-icon-btn" id="btnPbShuffle" title="Shuffle">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.9697 3.46967C17.2626 3.17678 17.7374 3.17678 18.0303 3.46967L20.5303 5.96967C20.8232 6.26256 20.8232 6.73744 20.5303 7.03033L18.0303 9.53033C17.7374 9.82322 17.2626 9.82322 16.9697 9.53033C16.6768 9.23744 16.6768 8.76256 16.9697 8.46967L18.1893 7.25H16.5C15.1264 7.25 13.9476 8.21942 13.6793 9.56648L12.7897 14.0145C12.3711 16.1076 10.5335 17.6143 8.39913 17.6143H4C3.58579 17.6143 3.25 17.2785 3.25 16.8643C3.25 16.4501 3.58579 16.1143 4 16.1143H8.39913C9.82205 16.1143 11.0471 15.1098 11.3262 13.7145L12.2158 9.26648C12.6344 7.17339 14.472 5.75 16.5 5.75H18.1893L16.9697 4.53033C16.6768 4.23744 16.6768 3.76256 16.9697 3.46967ZM4 5.75C3.58579 5.75 3.25 6.08579 3.25 6.5C3.25 6.91421 3.58579 7.25 4 7.25H7.71769C8.65127 7.25 9.48009 7.84735 9.77531 8.73303L10.2286 10.0928C10.3596 10.4858 10.7844 10.6982 11.1774 10.5672C11.5704 10.4362 11.7828 10.0114 11.6518 9.61844L11.1985 8.25864C10.7016 6.7681 9.30656 5.75 7.71769 5.75H4ZM16.9697 14.4697C17.2626 14.1768 17.7374 14.1768 18.0303 14.4697L20.5303 16.9697C20.8232 17.2626 20.8232 17.7374 20.5303 18.0303L18.0303 20.5303C17.7374 20.8232 17.2626 20.8232 16.9697 20.5303C16.6768 20.2374 16.6768 19.7626 16.9697 19.4697L18.1893 18.25H16.5C15.0512 18.25 13.7647 17.3229 13.3065 15.9484L13.1088 15.3551C12.9778 14.9622 13.1902 14.5374 13.5831 14.4064C13.9761 14.2754 14.4009 14.4878 14.5319 14.8808L14.7296 15.474C14.9839 16.237 15.698 16.75 16.5 16.75H18.1893L16.9697 15.5303C16.6768 15.2374 16.6768 14.7626 16.9697 14.4697Z"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <path d="M2 17H5.60286C7.26213 17 8.09177 17 8.77953 16.6106C9.46728 16.2212 9.89413 15.5098 10.7478 14.087L13.2522 9.91303C14.1059 8.49021 14.5327 7.7788 15.2205 7.3894C15.9082 7 16.7379 7 18.3971 7H22M20 5L22 7L20 9" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+              <path d="M2 7H6.66762C7.28299 7 7.59068 7 7.8746 7.05526C8.51417 7.17975 9.09582 7.50908 9.53163 7.99346C9.72509 8.20848 9.88339 8.47232 10.2 9M22 17H17.3324C16.717 17 16.4093 17 16.1254 16.9447C15.4858 16.8202 14.9042 16.4909 14.4684 16.0065C14.2749 15.7915 14.1166 15.5277 13.8 15M20 19L22 17L20 15" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+            </svg>
           </button>
 
           <button class="pb-icon-btn" id="btnPbPrev" title="Restart">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10.4272 10.6736C9.52002 11.2784 9.52002 12.6114 10.4272 13.2162L18.6789 18.7173C19.6876 19.3898 21.0377 18.6667 21.0377 17.4543L21.0377 6.43549C21.0377 5.22307 19.6876 4.49996 18.6789 5.17247L10.4272 10.6736Z"/><path d="M3.42721 10.6736C2.52002 11.2784 2.52002 12.6114 3.42721 13.2162L9.67892 17.384C10.6876 18.0565 12.0377 17.3334 12.0377 16.121V7.76883C12.0377 6.5564 10.6876 5.83329 9.67892 6.5058L3.42721 10.6736Z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.8 6.2c0-.85-.92-1.39-1.66-.96l-7.8 4.5c-.74.43-.74 1.5 0 1.92l7.8 4.5c.74.43 1.66-.11 1.66-.96V6.2zm-9.5 0c0-.85-.92-1.39-1.66-.96l-7.8 4.5c-.74.43-.74 1.5 0 1.92l7.8 4.5c.74.43 1.66-.11 1.66-.96V6.2z"/>
+            </svg>
           </button>
 
           <button class="pb-play-btn" id="btnPbPlay" title="Play">
-            <svg id="pbPlayIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4086 9.35258C23.5305 10.5065 23.5305 13.4935 21.4086 14.6474L8.59662 21.6145C6.53435 22.736 4 21.2763 4 18.9671L4 5.0329C4 2.72368 6.53435 1.26402 8.59661 2.38548L21.4086 9.35258Z"/></svg>
-            <svg id="pbPauseIcon" style="display:none;" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M2 6C2 4.11438 2 3.17157 2.58579 2.58579C3.17157 2 4.11438 2 6 2C7.88562 2 8.82843 2 9.41421 2.58579C10 3.17157 10 4.11438 10 6V18C10 19.8856 10 20.8284 9.41421 21.4142C8.82843 22 7.88562 22 6 22C4.11438 22 3.17157 22 2.58579 21.4142C2 20.8284 2 19.8856 2 18V6Z"/><path d="M14 6C14 4.11438 14 3.17157 14.5858 2.58579C15.1716 2 16.1144 2 18 2C19.8856 2 20.8284 2 21.4142 2.58579C22 3.17157 22 4.11438 22 6V18C22 19.8856 22 20.8284 21.4142 21.4142C20.8284 22 19.8856 22 18 22C16.1144 22 15.1716 22 14.5858 21.4142C14 20.8284 14 19.8856 14 18V6Z"/></svg>
-            <svg id="pbSpinIcon" class="pb-spinner" style="display:none;" viewBox="0 0 36 36">
+            <svg id="playMorphSvg" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" class="play-morph-svg">
+              <g id="playMorphGroup" transform="rotate(0 12 12)">
+                <path id="playMorphP1" d="M3 5.03C3 3.88 3.63 2.94 4.53 2.42C5.42 1.91 6.57 1.82 7.6 2.39C11.87 4.71 16.14 7.03 20.41 9.35C20.94 9.64 21.34 10.04 21.6 10.5C21.87 10.96 22 11.48 22 12C22 12.05 21.93 12.15 21.8 12.15C20.53 12.15 19.27 12.15 18 12.15C14 12.15 10 12.15 6 12.15C5 12.15 4 12.15 3 12.15C3 9.78 3 7.41 3 5.03Z" fill="currentColor"/>
+                <path id="playMorphP2" d="M3 18.97C3 16.59 3 14.22 3 11.85C4 11.85 5 11.85 6 11.85C10 11.85 14 11.85 18 11.85C19.27 11.85 20.53 11.85 21.8 11.85C21.93 11.85 22 11.95 22 12C22 12.52 21.87 13.04 21.6 13.5C21.34 13.96 20.94 14.36 20.41 14.65C16.14 16.97 11.87 19.29 7.6 21.61C6.57 22.18 5.42 22.09 4.53 21.58C3.63 21.06 3 20.12 3 18.97Z" fill="currentColor"/>
+              </g>
+            </svg>
+            <svg id="pbSpinIcon" class="pb-spinner" viewBox="0 0 36 36">
               <circle cx="18" cy="18" r="14"/>
             </svg>
           </button>
 
           <button class="pb-icon-btn" id="btnPbNext" title="Restart">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5728 10.6736C14.48 11.2784 14.48 12.6114 13.5728 13.2162L5.32108 18.7173C4.31243 19.3898 2.96228 18.6667 2.96228 17.4543L2.96228 6.43549C2.96228 5.22307 4.31243 4.49996 5.32108 5.17247L13.5728 10.6736Z"/><path d="M20.5728 10.6736C21.48 11.2784 21.48 12.6114 20.5728 13.2162L14.3211 17.384C13.3124 18.0565 11.9623 17.3334 11.9623 16.121V7.76883C11.9623 6.5564 13.3124 5.83329 14.3211 6.5058L20.5728 10.6736Z"/></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.2 6.2c0-.85.92-1.39 1.66-.96l7.8 4.5c.74.43.74 1.5 0 1.92l-7.8 4.5c-.74.43-1.66-.11-1.66-.96V6.2zm9.5 0c0-.85.92-1.39 1.66-.96l7.8 4.5c.74.43.74 1.5 0 1.92l-7.8 4.5c-.74.43-1.66-.11-1.66-.96V6.2z"/>
+            </svg>
           </button>
 
           <button class="pb-icon-btn" id="btnPbRepeat" title="Repeat">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.4697 2.46967C15.7626 2.17678 16.2374 2.17678 16.5303 2.46967L19.5303 5.46967C19.8232 5.76256 19.8232 6.23744 19.5303 6.53033L16.5303 9.53033C16.2374 9.82322 15.7626 9.82322 15.4697 9.53033C15.1768 9.23744 15.1768 8.76256 15.4697 8.46967L17.1893 6.75H8C6.20507 6.75 4.75 8.20507 4.75 10V11C4.75 11.4142 4.41421 11.75 4 11.75C3.58579 11.75 3.25 11.4142 3.25 11V10C3.25 7.37665 5.37665 5.25 8 5.25H17.1893L15.4697 3.53033C15.1768 3.23744 15.1768 2.76256 15.4697 2.46967ZM20 12.25C20.4142 12.25 20.75 12.5858 20.75 13V14C20.75 16.6234 18.6234 18.75 16 18.75H6.81066L8.53033 20.4697C8.82322 20.7626 8.82322 21.2374 8.53033 21.5303C8.23744 21.8232 7.76256 21.8232 7.46967 21.5303L4.46967 18.5303C4.17678 18.2374 4.17678 17.7626 4.46967 17.4697L7.46967 14.4697C7.76256 14.1768 8.23744 14.1768 8.53033 14.4697C8.82322 14.7626 8.82322 15.2374 8.53033 15.5303L6.81066 17.25H16C17.7949 17.25 19.25 15.7949 19.25 14V13C19.25 12.5858 19.5858 12.25 20 12.25Z"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8.46967 2.46967C8.76256 2.17678 9.23744 2.17678 9.53033 2.46967L11.5303 4.46967C11.7448 4.68417 11.809 5.00676 11.6929 5.28701C11.5768 5.56727 11.3033 5.75 11 5.75H9C5.54822 5.75 2.75 8.54822 2.75 12C2.75 15.4517 5.54846 18.25 9.00028 18.25H9.5C9.91421 18.25 10.25 18.5858 10.25 19C10.25 19.4142 9.91421 19.75 9.5 19.75H9.00028C4.72011 19.75 1.25 16.2802 1.25 12C1.25 7.71979 4.71979 4.25 9 4.25H9.18934L8.46967 3.53033C8.17678 3.23744 8.17678 2.76256 8.46967 2.46967ZM13.75 5C13.75 4.58579 14.0858 4.25 14.5 4.25H15C19.2802 4.25 22.75 7.71979 22.75 12C22.75 16.2802 19.2802 19.75 15 19.75H14.8107L15.5303 20.4697C15.8232 20.7626 15.8232 21.2374 15.5303 21.5303C15.2374 21.8232 14.7626 21.8232 14.4697 21.5303L12.4697 19.5303C12.2552 19.3158 12.191 18.9932 12.3071 18.713C12.4232 18.4327 12.6967 18.25 13 18.25H15C18.4518 18.25 21.25 15.4518 21.25 12C21.25 8.54822 18.4518 5.75 15 5.75H14.5C14.0858 5.75 13.75 5.41421 13.75 5Z" fill-rule="evenodd" clip-rule="evenodd"/>
+            </svg>
           </button>
         </div>
 
         <div class="pb-progress-row">
           <span class="pb-time" id="currentTime">0:00</span>
-          <div class="flat-range" id="seekWrap">
-            <div class="flat-range-track">
-              <div class="flat-range-fill"></div>
+          <div class="apple-range" id="seekWrap">
+            <div class="apple-range-track">
+              <div class="apple-range-fill"></div>
             </div>
             <input type="range" id="seekSlider" min="0" max="100" value="0" step="0.1">
           </div>
@@ -1062,17 +1149,23 @@
 
       <div class="pb-right">
         <a href="https://rootless.shit.vc/download/" class="pb-icon-btn" title="Download Riff">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25C12.4142 2.25 12.75 2.58579 12.75 3V13.1893L15.4697 10.4697C15.7626 10.1768 16.2374 10.1768 16.5303 10.4697C16.8232 10.7626 16.8232 11.2374 16.5303 11.5303L12.5303 15.5303C12.2374 15.8232 11.7626 15.8232 11.4697 15.5303L7.46967 11.5303C7.17678 11.2374 7.17678 10.7626 7.46967 10.4697C7.76256 10.1768 8.23744 10.1768 8.53033 10.4697L11.25 13.1893V3C11.25 2.58579 11.5858 2.25 12 2.25ZM3 15.25C3.41421 15.25 3.75 15.5858 3.75 16C3.75 17.6569 5.09315 19 6.75 19H17.25C18.9069 19 20.25 17.6569 20.25 16C20.25 15.5858 20.5858 15.25 21 15.25C21.4142 15.25 21.75 15.5858 21.75 16C21.75 18.4853 19.7353 20.5 17.25 20.5H6.75C4.26472 20.5 2.25 18.4853 2.25 16C2.25 15.5858 2.58579 15.25 3 15.25Z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25C12.4142 2.25 12.75 2.58579 12.75 3V13.1893L15.4697 10.4697C15.7626 10.1768 16.2374 10.1768 16.5303 10.4697C16.8232 10.7626 16.8232 11.2374 16.5303 11.5303L12.5303 15.5303C12.2374 15.8232 11.7626 15.8232 11.4697 15.5303L7.46967 11.5303C7.17678 11.2374 7.17678 10.7626 7.46967 10.4697C7.76256 10.1768 8.23744 10.1768 8.53033 10.4697L11.25 13.1893V3C11.25 2.58579 11.5858 2.25 12 2.25ZM3 15.25C3.41421 15.25 3.75 15.5858 3.75 16C3.75 17.6569 5.09315 19 6.75 19H17.25C18.9069 19 20.25 17.6569 20.25 16C20.25 15.5858 20.5858 15.25 21 15.25C21.4142 15.25 21.75 15.5858 21.75 16C21.75 18.4853 19.7353 20.5 17.25 20.5H6.75C4.26472 20.5 2.25 18.4853 2.25 16C2.25 15.5858 2.58579 15.25 3 15.25Z"/>
+          </svg>
         </a>
 
         <div class="pb-vol-wrap">
           <button class="pb-icon-btn" id="btnMute" title="Mute">
-            <svg id="volHighIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 4.06C13.5 2.86 12.11 2.2 11.18 2.96L7.02 6.36C6.75 6.58 6.41 6.7 6.06 6.7H4C2.9 6.7 2 7.6 2 8.7V15.3C2 16.4 2.9 17.3 4 17.3H6.06C6.41 17.3 6.75 17.42 7.02 17.64L11.18 21.04C12.11 21.8 13.5 21.14 13.5 19.94V4.06Z"/><path d="M16.25 8.47C16.54 8.18 17.02 8.18 17.31 8.47C19.26 10.42 19.26 13.58 17.31 15.53C17.02 15.82 16.54 15.82 16.25 15.53C15.96 15.24 15.96 14.76 16.25 14.47C17.62 13.1 17.62 10.9 16.25 9.53C15.96 9.24 15.96 8.76 16.25 8.47Z"/><path d="M18.72 6C19.01 5.71 19.49 5.71 19.78 6C23.07 9.29 23.07 14.71 19.78 18C19.49 18.29 19.01 18.29 18.72 18C18.43 17.71 18.43 17.23 18.72 16.94C21.43 14.23 21.43 9.77 18.72 7.06C18.43 6.77 18.43 6.29 18.72 6Z"/></svg>
-            <svg id="volMuteIcon" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 4.06C13.5 2.86 12.11 2.2 11.18 2.96L7.02 6.36C6.75 6.58 6.41 6.7 6.06 6.7H4C2.9 6.7 2 7.6 2 8.7V15.3C2 16.4 2.9 17.3 4 17.3H6.06C6.41 17.3 6.75 17.42 7.02 17.64L11.18 21.04C12.11 21.8 13.5 21.14 13.5 19.94V4.06Z"/><path d="M16.47 9.47C16.76 9.18 17.24 9.18 17.53 9.47L19 10.94L20.47 9.47C20.76 9.18 21.24 9.18 21.53 9.47C21.82 9.76 21.82 10.24 21.53 10.53L20.06 12L21.53 13.47C21.82 13.76 21.82 14.24 21.53 14.53C21.24 14.82 20.76 14.82 20.47 14.53L19 13.06L17.53 14.53C17.24 14.82 16.76 14.82 16.47 14.53C16.18 14.24 16.18 13.76 16.47 13.47L17.94 12L16.47 10.53C16.18 10.24 16.18 9.76 16.47 9.47Z"/></svg>
+            <svg class="volume-morph" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path fill="currentColor" d="M9.64844 6.19164C11.9868 4.54764 13.1563 3.72547 14.1377 4.08227C14.3259 4.15074 14.5082 4.2504 14.6709 4.37231C15.5192 5.00819 15.584 6.48716 15.7129 9.44555C15.7606 10.541 15.793 11.4787 15.793 12.0002C15.793 12.5218 15.7606 13.4594 15.7129 14.5549C15.584 17.5133 15.5192 18.9923 14.6709 19.6282C14.5082 19.7501 14.3259 19.8497 14.1377 19.9182C13.1563 20.275 11.9868 19.4528 9.64844 17.8088C9.05567 17.3921 8.75916 17.1838 8.42871 17.0627C8.36014 17.0376 8.29091 17.0146 8.2207 16.9954C7.88238 16.9025 7.52711 16.9026 6.81738 16.9026C4.83047 16.9026 3.83649 16.9029 3.08398 16.2678C2.94663 16.1519 2.78259 15.9801 2.6709 15.8362C2.05918 15.0477 2.04026 14.1264 2.00293 12.2844C2.00097 12.1878 2 12.0929 2 12.0002C2 11.9076 2.00097 11.8127 2.00293 11.7161C2.04026 9.87406 2.05918 8.95276 2.6709 8.1643C2.78259 8.02038 2.94663 7.84862 3.08398 7.73266C3.83649 7.09753 4.83047 7.09789 6.81738 7.09789C7.52711 7.09789 7.88238 7.098 8.2207 7.00512C8.29091 6.98584 8.36014 6.96285 8.42871 6.93774C8.75916 6.81667 9.05567 6.6084 9.64844 6.19164Z"/>
+              <path class="vol-wave" fill="currentColor" d="M19.2744 5.42406C19.5925 5.15898 20.0658 5.2018 20.3311 5.51977L19.8369 5.93188C20.3264 5.524 20.332 5.52077 20.332 5.52074L20.3369 5.5266C20.339 5.52917 20.341 5.53294 20.3438 5.53637C20.3494 5.54342 20.357 5.55207 20.3652 5.56274C20.3819 5.58427 20.4037 5.61322 20.4297 5.64965C20.4819 5.72277 20.5519 5.82636 20.6328 5.96117C20.7947 6.23097 21.0014 6.62684 21.2051 7.15649C21.6132 8.21784 22.0049 9.80904 22.0049 12.0002C22.0049 14.1914 21.6132 15.7826 21.2051 16.844C21.0014 17.3736 20.7947 17.7695 20.6328 18.0393C20.5519 18.1741 20.4819 18.2777 20.4297 18.3508C20.4037 18.3873 20.3819 18.4162 20.3652 18.4377C20.357 18.4484 20.3494 18.457 20.3438 18.4641C20.341 18.4675 20.339 18.4713 20.3369 18.4739L20.332 18.4788C20.3308 18.4779 20.3046 18.4584 19.7549 18.0002L20.3311 18.4807C20.0659 18.7987 19.5926 18.8415 19.2744 18.5764C18.9762 18.3277 18.9201 17.8963 19.1328 17.5813L19.1748 17.5256L19.1758 17.5237L19.1777 17.5217L19.1787 17.5198C19.1841 17.5128 19.1944 17.4991 19.209 17.4788C19.2387 17.4371 19.2861 17.3671 19.3457 17.2678C19.4651 17.0689 19.6335 16.7511 19.8047 16.3059C20.1465 15.4173 20.5049 14.0086 20.5049 12.0002C20.5049 9.99187 20.1465 8.58319 19.8047 7.69457C19.6335 7.2494 19.4651 6.93158 19.3457 6.73266C19.2861 6.6334 19.2387 6.56336 19.209 6.52172L19.1787 6.48071L19.1328 6.41918C18.9201 6.10411 18.9762 5.67273 19.2744 5.42406Z"/>
+              <path class="vol-wave" fill="currentColor" d="M17.7568 8.41625C18.0897 8.21905 18.5103 8.34655 18.6953 8.70141V8.70336L18.6963 8.70434L18.6982 8.70727L18.7012 8.7141L18.71 8.73266C18.7166 8.74638 18.725 8.7635 18.7344 8.78442C18.7532 8.8266 18.7776 8.88418 18.8047 8.95629C18.8588 9.10056 18.9254 9.30584 18.9902 9.57543C19.1201 10.1156 19.2412 10.9122 19.2412 12.0002C19.2412 13.0886 19.1201 13.8858 18.9902 14.426C18.9254 14.6958 18.8588 14.9009 18.8047 15.0452C18.7777 15.1172 18.7532 15.1739 18.7344 15.2161C18.725 15.2371 18.7166 15.255 18.71 15.2688L18.7012 15.2864L18.6982 15.2932L18.6963 15.2961L18.6953 15.2981C18.6924 15.2966 18.6521 15.2736 18.0918 14.9416L18.6953 15.2981C18.5103 15.6531 18.0898 15.7824 17.7568 15.5852C17.4268 15.3896 17.3062 14.9475 17.4844 14.594L17.4893 14.5842C17.4955 14.5701 17.5075 14.5419 17.5234 14.4993C17.5555 14.4137 17.6042 14.2689 17.6543 14.0608C17.7543 13.645 17.8623 12.9707 17.8623 12.0002C17.8623 11.0302 17.7542 10.3565 17.6543 9.94067C17.6042 9.73252 17.5555 9.5877 17.5234 9.50219C17.5074 9.45954 17.4956 9.43138 17.4893 9.41723L17.4844 9.40746C17.3062 9.05402 17.4269 8.61191 17.7568 8.41625Z"/>
+              <line class="vol-slash" x1="21.5" y1="1.5" x2="2.5" y2="22.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
           </button>
-          <div class="flat-range" id="volWrap">
-            <div class="flat-range-track">
-              <div class="flat-range-fill"></div>
+          <div class="apple-range" id="volWrap">
+            <div class="apple-range-track">
+              <div class="apple-range-fill"></div>
             </div>
             <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.9">
           </div>
@@ -1088,6 +1181,118 @@
 
   <script src="https://www.youtube.com/iframe_api"></script>
   <script>
+    const PLAY_MORPH_PLAY_1 = [
+      3, 5.0329,
+      3, 3.8783, 3.6336, 2.9361, 4.525, 2.4227,
+      5.4163, 1.9093, 6.5655, 1.8248, 7.5966, 2.3855,
+      11.8673, 4.7078, 16.1379, 7.0302, 20.4086, 9.3526,
+      20.9391, 9.6411, 21.3369, 10.0441, 21.6022, 10.5044,
+      21.8674, 10.9648, 22, 11.4824, 22, 12,
+      22, 12.05, 21.9333, 12.15, 21.8, 12.15,
+      20.5333, 12.15, 19.2667, 12.15, 18, 12.15,
+      14, 12.15, 10, 12.15, 6, 12.15,
+      5, 12.15, 4, 12.15, 3, 12.15,
+      3, 9.7776, 3, 7.4053, 3, 5.0329
+    ];
+    const PLAY_MORPH_PLAY_2 = [
+      3, 18.9671,
+      3, 16.5947, 3, 14.2224, 3, 11.85,
+      4, 11.85, 5, 11.85, 6, 11.85,
+      10, 11.85, 14, 11.85, 18, 11.85,
+      19.2667, 11.85, 20.5333, 11.85, 21.8, 11.85,
+      21.9333, 11.85, 22, 11.95, 22, 12,
+      22, 12.5176, 21.8674, 13.0352, 21.6022, 13.4956,
+      21.3369, 13.9559, 20.9391, 14.3589, 20.4086, 14.6474,
+      16.1379, 16.9698, 11.8673, 19.2922, 7.5966, 21.6145,
+      6.5655, 22.1752, 5.4163, 22.0907, 4.525, 21.5773,
+      3.6336, 21.0639, 3, 20.1217, 3, 18.9671
+    ];
+    const PLAY_MORPH_PAUSE_1 = [
+      2, 6,
+      2, 4.1144, 2, 3.1716, 2.5858, 2.5858,
+      3.1716, 2, 4.1144, 2, 6, 2,
+      10, 2, 14, 2, 18, 2,
+      19.8856, 2, 20.8284, 2, 21.4142, 2.5858,
+      22, 3.1716, 22, 4.1144, 22, 6,
+      22, 7.8856, 22, 8.8284, 21.4142, 9.4142,
+      20.8284, 10, 19.8856, 10, 18, 10,
+      14, 10, 10, 10, 6, 10,
+      4.1144, 10, 3.1716, 10, 2.5858, 9.4142,
+      2, 8.8284, 2, 7.8856, 2, 6
+    ];
+    const PLAY_MORPH_PAUSE_2 = [
+      2, 18,
+      2, 16.1144, 2, 15.1716, 2.5858, 14.5858,
+      3.1716, 14, 4.1144, 14, 6, 14,
+      10, 14, 14, 14, 18, 14,
+      19.8856, 14, 20.8284, 14, 21.4142, 14.5858,
+      22, 15.1716, 22, 16.1144, 22, 18,
+      22, 19.8856, 22, 20.8284, 21.4142, 21.4142,
+      20.8284, 22, 19.8856, 22, 18, 22,
+      14, 22, 10, 22, 6, 22,
+      4.1144, 22, 3.1716, 22, 2.5858, 21.4142,
+      2, 20.8284, 2, 19.8856, 2, 18
+    ];
+
+    function playMorphBezier(t) {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      return 1 - Math.pow(1 - t, 3.5);
+    }
+
+    function buildPlayMorphPath(a, b, t) {
+      let d = 'M' + (a[0] + (b[0] - a[0]) * t).toFixed(2) + ' ' + (a[1] + (b[1] - a[1]) * t).toFixed(2);
+      for (let i = 2; i < 62; i += 6) {
+        d += 'C' +
+          (a[i] + (b[i] - a[i]) * t).toFixed(2) + ' ' +
+          (a[i + 1] + (b[i + 1] - a[i + 1]) * t).toFixed(2) + ' ' +
+          (a[i + 2] + (b[i + 2] - a[i + 2]) * t).toFixed(2) + ' ' +
+          (a[i + 3] + (b[i + 3] - a[i + 3]) * t).toFixed(2) + ' ' +
+          (a[i + 4] + (b[i + 4] - a[i + 4]) * t).toFixed(2) + ' ' +
+          (a[i + 5] + (b[i + 5] - a[i + 5]) * t).toFixed(2);
+      }
+      return d + 'Z';
+    }
+
+    const morphGroup = document.getElementById('playMorphGroup');
+    const morphP1 = document.getElementById('playMorphP1');
+    const morphP2 = document.getElementById('playMorphP2');
+    const morphState = { progress: 0, target: 0, angle: 0, startProgress: 0, startAngle: 0, targetAngle: 0, startTime: 0, rafId: 0 };
+
+    function applyPlayMorphFrame(p, angle) {
+      morphP1.setAttribute('d', buildPlayMorphPath(PLAY_MORPH_PLAY_1, PLAY_MORPH_PAUSE_1, p));
+      morphP2.setAttribute('d', buildPlayMorphPath(PLAY_MORPH_PLAY_2, PLAY_MORPH_PAUSE_2, p));
+      morphGroup.setAttribute('transform', 'rotate(' + angle.toFixed(2) + ' 12 12)');
+    }
+
+    function animatePlayMorph(playing) {
+      const target = playing ? 1 : 0;
+      if (morphState.target === target && !morphState.rafId) return;
+      morphState.target = target;
+      morphState.startProgress = morphState.progress;
+      morphState.startAngle = morphState.angle;
+      morphState.targetAngle = playing ? 90 : 0;
+      morphState.startTime = performance.now();
+      if (morphState.rafId) cancelAnimationFrame(morphState.rafId);
+      const duration = 320;
+      const step = (now) => {
+        const raw = Math.min(1, (now - morphState.startTime) / duration);
+        const eased = playMorphBezier(raw);
+        morphState.progress = morphState.startProgress + (morphState.target - morphState.startProgress) * eased;
+        morphState.angle = morphState.startAngle + (morphState.targetAngle - morphState.startAngle) * eased;
+        applyPlayMorphFrame(morphState.progress, morphState.angle);
+        if (raw < 1) {
+          morphState.rafId = requestAnimationFrame(step);
+        } else {
+          morphState.rafId = 0;
+          morphState.progress = morphState.target;
+          morphState.angle = morphState.targetAngle;
+          applyPlayMorphFrame(morphState.progress, morphState.angle);
+        }
+      };
+      morphState.rafId = requestAnimationFrame(step);
+    }
+
     function dec(s) {
       if (!s) return '';
       try { return decodeURIComponent(s.replace(/\+/g, ' ')).trim(); }
@@ -1121,8 +1326,8 @@
     }
 
     function fmtStatsMin(sec) {
-      const mins = Math.max(1, Math.round((sec || 0) / 60));
-      return `1 tracks • ${sec > 0 ? mins : 0} min`;
+      const mins = Math.max(1, Math.floor((sec || 0) / 60));
+      return `1 track • ${mins} min`;
     }
 
     const info = parseUrl();
@@ -1155,10 +1360,6 @@
     const heroPlayText = document.getElementById('heroPlayText');
 
     const btnPbPlay = document.getElementById('btnPbPlay');
-    const pbPlayIcon = document.getElementById('pbPlayIcon');
-    const pbPauseIcon = document.getElementById('pbPauseIcon');
-    const pbSpinIcon = document.getElementById('pbSpinIcon');
-
     const btnHeroShuffle = document.getElementById('btnHeroShuffle');
     const btnPbShuffle = document.getElementById('btnPbShuffle');
     const btnHeroOpenRiff = document.getElementById('btnHeroOpenRiff');
@@ -1182,8 +1383,6 @@
     const volSlider = document.getElementById('volumeSlider');
     const volWrap = document.getElementById('volWrap');
     const btnMute = document.getElementById('btnMute');
-    const volHighIcon = document.getElementById('volHighIcon');
-    const volMuteIcon = document.getElementById('volMuteIcon');
 
     const toastEl = document.getElementById('toast');
     let toastTimer = null;
@@ -1412,29 +1611,25 @@
         heroPauseIcon.style.display = 'none';
         heroSpinIcon.style.display = 'block';
         heroPlayText.textContent = 'Loading';
-        pbPlayIcon.style.display = 'none';
-        pbPauseIcon.style.display = 'none';
-        pbSpinIcon.style.display = 'block';
+        btnPbPlay.classList.add('is-loading');
         return;
       }
       heroSpinIcon.style.display = 'none';
-      pbSpinIcon.style.display = 'none';
+      btnPbPlay.classList.remove('is-loading');
       if (state === 'playing') {
         isPlaying = true;
         trackRow.classList.add('playing');
         heroPlayIcon.style.display = 'none';
         heroPauseIcon.style.display = 'block';
         heroPlayText.textContent = 'Pause';
-        pbPlayIcon.style.display = 'none';
-        pbPauseIcon.style.display = 'block';
+        animatePlayMorph(true);
       } else {
         isPlaying = false;
         trackRow.classList.remove('playing');
         heroPlayIcon.style.display = 'block';
         heroPauseIcon.style.display = 'none';
         heroPlayText.textContent = 'Play';
-        pbPlayIcon.style.display = 'block';
-        pbPauseIcon.style.display = 'none';
+        animatePlayMorph(false);
       }
     }
 
@@ -1594,17 +1789,12 @@
       seekTo(parseFloat(seekSlider.value));
     });
 
-    function syncVolIcon(v) {
-      volHighIcon.style.display = v > 0 ? 'block' : 'none';
-      volMuteIcon.style.display = v > 0 ? 'none' : 'block';
-    }
-
     volSlider.addEventListener('input', () => {
       const v = parseFloat(volSlider.value);
       audio.volume = v;
       if (ytPlayer && ytPlayer.setVolume) ytPlayer.setVolume(Math.round(v * 100));
       updRange(volSlider, volWrap);
-      syncVolIcon(v);
+      btnMute.classList.toggle('muted', v === 0);
     });
 
     let lastVol = 0.9;
