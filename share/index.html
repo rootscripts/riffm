@@ -118,7 +118,7 @@
     @keyframes spin{to{transform:rotate(360deg)}}
     .toast{position:fixed;bottom:calc(var(--playbar-h) + 22px);left:50%;transform:translate(-50%,10px);padding:8px 16px;border-radius:8px;background:rgba(24,24,28,0.92);color:var(--text-primary);font-size:13px;font-weight:500;opacity:0;pointer-events:none;z-index:100;transition:opacity .22s var(--ease),transform .22s var(--ease)}
     .toast.show{opacity:1;transform:translate(-50%,0)}
-    .hidden-player{position:absolute;width:1px;height:1px;opacity:.001;pointer-events:none;border:0}
+    .hidden-player{position:fixed;bottom:0;left:0;width:10px;height:10px;opacity:.001;pointer-events:none;border:0;z-index:-1}
     @media (max-width:780px){
       :root{--playbar-h:64px}
       .sidebar{display:none}
@@ -378,8 +378,7 @@
   <div class="toast" id="toast"></div>
   <audio id="nativeAudio" class="hidden-player" preload="metadata"></audio>
   <div id="youtubePlayerHost" class="hidden-player"></div>
-  <iframe id="scPlayerHost" class="hidden-player" allow="autoplay"></iframe>
-  <script src="https://www.youtube.com/iframe_api"></script>
+  <iframe id="scPlayerHost" class="hidden-player"></iframe>
   <script src="https://w.soundcloud.com/player/api.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
   <script>
@@ -437,19 +436,27 @@
     }
 
     function parseUrl(){
-      const q=(window.location.search||window.location.hash||'').replace(/^[?#]/,'');
+      const raw=(window.location.search||window.location.hash||'').replace(/^[?#]+/,'');
       const map=new Map();
-      for(const part of q.split(/[?&]/)){
+      const knownKeys=new Set(['t','n','a','stream','url','img','dur','id','sc','s','u','v','title','artist','track','audio','source','permalink']);
+      let currentKey='';
+      for(const part of raw.split('&')){
         if(!part)continue;
         const eq=part.indexOf('=');
-        if(eq!==-1)map.set(dec(part.slice(0,eq)),dec(part.slice(eq+1)));
+        const candidateKey=eq!==-1?dec(part.slice(0,eq)).toLowerCase():'';
+        if(eq!==-1&&(knownKeys.has(candidateKey)||!currentKey)){
+          currentKey=candidateKey;
+          map.set(currentKey,dec(part.slice(eq+1)));
+        }else if(currentKey){
+          map.set(currentKey,map.get(currentKey)+'&'+part);
+        }
       }
       return{
         type:map.get('t')||'music',
-        title:map.get('n')||'',
-        artist:map.get('a')||'',
-        streamUrl:map.get('stream')||'',
-        mediaUrl:map.get('url')||'',
+        title:map.get('n')||map.get('title')||map.get('track')||'',
+        artist:map.get('a')||map.get('artist')||'',
+        streamUrl:map.get('stream')||map.get('s')||map.get('audio')||'',
+        mediaUrl:map.get('url')||map.get('u')||map.get('sc')||map.get('id')||map.get('v')||map.get('source')||map.get('permalink')||'',
         image:map.get('img')||'',
         duration:parseInt(map.get('dur')||'0',10)
       };
@@ -563,26 +570,42 @@
     updRange(seekSlider,seekWrap);
     updRange(volSlider,volWrap);
 
-    function isScPageUrl(u){
+    function normalizeScTarget(u){
+      if(!u)return '';
+      let s=u.trim().replace(/^(?:sc|soundcloud)[:_]/i,'');
+      if(/^\d{6,15}$/.test(s))return `https://api.soundcloud.com/tracks/${s}`;
+      const apiMatch=s.match(/api(?:-v2)?\.soundcloud\.com\/tracks\/(\d+)/i);
+      if(apiMatch)return `https://api.soundcloud.com/tracks/${apiMatch[1]}`;
+      if(/^(?:https?:\/\/)?(?:www\.|m\.|on\.|api\.|w\.)?soundcloud\.com\/|snd\.sc\//i.test(s)&&!/sndcdn\.com/i.test(s)){
+        return /^https?:\/\//i.test(s)?s:`https://${s.replace(/^\/+/,'')}`;
+      }
+      if(/^\/?[a-z0-9-_]+\/[a-z0-9-_]+$/i.test(s)&&!/^(?:watch|embed|playlist|channel)\//i.test(s)){
+        return `https://soundcloud.com/${s.replace(/^\/+/,'')}`;
+      }
+      return '';
+    }
+
+    function isDirectStreamUrl(u){
       if(!u)return false;
-      return /(?:https?:\/\/)?(?:www\.|m\.|on\.|api\.|w\.)?soundcloud\.com\/|snd\.sc\//i.test(u)&&!/sndcdn\.com/i.test(u);
+      return /sndcdn\.com|googlevideo\.com|\.(?:mp3|m3u8|m4a|ogg|opus|wav|flac|aac)(?:[?#]|$)/i.test(u);
     }
 
     function isHlsUrl(u){
       if(!u)return false;
-      return /\.m3u8(\?|$)|cf-hls-media\.sndcdn\.com/i.test(u);
+      return /\.m3u8(?:[?#]|$)|cf-hls-media\.sndcdn\.com|playlist\.m3u8/i.test(u);
     }
 
     function getYtId(u){
-      if(!u||isScPageUrl(u))return '';
-      const m=u.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|watch)\/|.*[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if(!u||normalizeScTarget(u)||isDirectStreamUrl(u))return '';
+      const s=u.trim().replace(/^(?:yt|youtube)[:_]/i,'');
+      const m=s.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|watch|shorts)\/|.*[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       if(m)return m[1];
-      return /^[a-zA-Z0-9_-]{11}$/.test(u)?u:'';
+      return /^[a-zA-Z0-9_-]{11}$/.test(s)?s:'';
     }
 
-    const scUrl=isScPageUrl(info.mediaUrl)?info.mediaUrl:(isScPageUrl(info.streamUrl)?info.streamUrl:'');
-    const ytId=getYtId(info.mediaUrl)||getYtId(info.streamUrl);
-    const directStream=(info.streamUrl&&!isScPageUrl(info.streamUrl)&&!getYtId(info.streamUrl))?info.streamUrl:'';
+    let scUrl=normalizeScTarget(info.mediaUrl)||normalizeScTarget(info.streamUrl);
+    let ytId=getYtId(info.mediaUrl)||getYtId(info.streamUrl);
+    let directStream=isDirectStreamUrl(info.streamUrl)?info.streamUrl:(isDirectStreamUrl(info.mediaUrl)?info.mediaUrl:(!scUrl&&!ytId&&info.streamUrl?info.streamUrl:''));
 
     function drawCookie8(ctx,cx,cy,r){
       const n=8,step=(Math.PI*2)/n,ro=r,ri=r*0.82;
@@ -748,20 +771,116 @@
     let ytPlayer=null;
     let useYt=false;
     let ytReady=false;
+    let ytApiLoaded=false;
     let ytPollTimer=null;
     let scPlayer=null;
     let useSc=false;
     let scReady=false;
+    let scLoadedUrl='';
     let pendingScPlay=false;
     let hlsInstance=null;
+    let resolvePromise=null;
 
-    function initScWidget(){
-      if(!scUrl||!window.SC||!SC.Widget)return;
-      let widgetUrl=scUrl;
-      if(widgetUrl.includes('w.soundcloud.com/player')){
-        scIframe.src=widgetUrl;
+    function fetchViaCorsProxy(targetUrl){
+      const proxies=[
+        `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`
+      ];
+      return Promise.any(proxies.map((p)=>fetch(p).then((r)=>{
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        return r.text();
+      }).then((t)=>{
+        if(!t||t.length<100)throw new Error('Empty');
+        return t;
+      })));
+    }
+
+    function parseScSearchHtml(html){
+      const artKey=(info.image||'').match(/artworks-([a-zA-Z0-9_-]+)/)?.[1]||'';
+      const hm=html.match(/window\.__sc_hydration\s*=\s*(\[[\s\S]*?\]);\s*<\/script>/);
+      if(hm){
+        try{
+          const hyd=JSON.parse(hm[1]);
+          for(const item of hyd){
+            const col=item?.data?.collection;
+            if(Array.isArray(col)){
+              const tracks=col.filter((x)=>x&&(x.kind==='track'||x.permalink_url)&&!/\/sets\//.test(x.permalink_url||''));
+              if(tracks.length){
+                if(artKey){
+                  const byArt=tracks.find((x)=>(x.artwork_url||'').includes(artKey));
+                  if(byArt&&byArt.permalink_url)return byArt.permalink_url;
+                }
+                if(info.duration>0){
+                  tracks.sort((a,b)=>Math.abs((a.duration||0)/1000-info.duration)-Math.abs((b.duration||0)/1000-info.duration));
+                }
+                if(tracks[0].permalink_url)return tracks[0].permalink_url;
+              }
+            }
+          }
+        }catch{}
+      }
+      const pm=html.match(/"permalink_url"\s*:\s*"(https:\/\/soundcloud\.com\/[^"\/]+\/(?!sets\/)[^"\/]+)"/i);
+      if(pm)return pm[1];
+      const bad=new Set(['search','discover','stream','upload','you','charts','pages','settings','messages','notifications','people','albums','sets','popular','tags','terms-of-use']);
+      const re=/<h2[^>]*>\s*<a[^>]+href="(\/([^"\/]+)\/([^"\/?]+))"/gi;
+      let m;
+      while((m=re.exec(html))!==null){
+        if(!bad.has(m[2].toLowerCase())&&!bad.has(m[3].toLowerCase()))return `https://soundcloud.com${m[1]}`;
+      }
+      return '';
+    }
+
+    function parseYtSearchHtml(html){
+      const m=html.match(/"videoId"\s*:\s*"([a-zA-Z0-9_-]{11})"/);
+      return m?m[1]:'';
+    }
+
+    function autoResolveTrack(){
+      if(resolvePromise)return resolvePromise;
+      const q=`${info.artist} ${info.title}`.trim()||songTitle;
+      if(!q||q==='Untitled'){
+        resolvePromise=Promise.resolve(false);
+        return resolvePromise;
+      }
+      resolvePromise=(async()=>{
+        try{
+          const scHtml=await fetchViaCorsProxy(`https://soundcloud.com/search/sounds?q=${encodeURIComponent(q)}`);
+          const foundSc=parseScSearchHtml(scHtml);
+          if(foundSc){
+            scUrl=foundSc;
+            if(!coverLoaded)initCover();
+            return 'sc';
+          }
+        }catch{}
+        try{
+          const ytHtml=await fetchViaCorsProxy(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`);
+          const foundYt=parseYtSearchHtml(ytHtml);
+          if(foundYt){
+            ytId=foundYt;
+            if(!coverLoaded)initCover();
+            return 'yt';
+          }
+        }catch{}
+        return false;
+      })();
+      return resolvePromise;
+    }
+
+    function initScWidget(targetUrl,autoPlay){
+      const urlToLoad=targetUrl||scUrl;
+      if(!urlToLoad||!window.SC||!SC.Widget)return;
+      if(scPlayer&&scReady&&scLoadedUrl===urlToLoad){
+        if(autoPlay)scPlayer.play();
+        return;
+      }
+      scLoadedUrl=urlToLoad;
+      scReady=false;
+      if(autoPlay)pendingScPlay=true;
+      if(urlToLoad.includes('w.soundcloud.com/player')){
+        scIframe.src=urlToLoad;
       }else{
-        scIframe.src=`https://w.soundcloud.com/player/?url=${encodeURIComponent(widgetUrl)}&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false`;
+        scIframe.src=`https://w.soundcloud.com/player/?url=${encodeURIComponent(urlToLoad)}&auto_play=${autoPlay?'true':'false'}&hide_related=true&show_comments=false&show_user=false&show_reposts=false&visual=false`;
       }
       scPlayer=SC.Widget(scIframe);
       scPlayer.bind(SC.Widget.Events.READY,()=>{
@@ -806,13 +925,32 @@
       scPlayer.bind(SC.Widget.Events.ERROR,()=>{
         if(useSc){
           pendingScPlay=false;
-          setPlayState('paused');
-          showToast('SoundCloud stream unavailable');
+          useSc=false;
+          if(ytId){
+            goYt();
+          }else{
+            resolvePromise=null;
+            const q=`${info.artist} ${info.title}`.trim()||songTitle;
+            fetchViaCorsProxy(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`)
+              .then((h)=>{
+                const id=parseYtSearchHtml(h);
+                if(id){ytId=id;goYt()}
+                else{setPlayState('paused');showToast('SoundCloud stream unavailable')}
+              })
+              .catch(()=>{setPlayState('paused');showToast('SoundCloud stream unavailable')});
+          }
         }
       });
     }
 
-    initScWidget();
+    if(scUrl){
+      initScWidget(scUrl,false);
+    }else if(!ytId){
+      autoResolveTrack().then((kind)=>{
+        if(kind==='sc'&&!directStream&&!isPlaying)initScWidget(scUrl,false);
+        else if(kind==='yt'&&!directStream)ensureYtApi();
+      });
+    }
 
     function startYtProgressLoop(){
       if(ytPollTimer)return;
@@ -831,17 +969,24 @@
       if(ytPollTimer){clearInterval(ytPollTimer);ytPollTimer=null}
     }
 
-    window.onYouTubeIframeAPIReady=function(){
-      if(!ytId)return;
+    let pendingYtPlay=false;
+    function createYtPlayer(){
+      if(!ytId||ytPlayer||!window.YT||!YT.Player)return;
       ytPlayer=new YT.Player('youtubePlayerHost',{
-        height:'1',
-        width:'1',
+        height:'10',
+        width:'10',
         videoId:ytId,
         playerVars:{playsinline:1,controls:0,disablekb:1,fs:0},
         events:{
           onReady:()=>{
             ytReady=true;
             if(ytPlayer&&ytPlayer.setVolume)ytPlayer.setVolume(Math.round(parseFloat(volSlider.value)*100));
+            if(pendingYtPlay){
+              pendingYtPlay=false;
+              useYt=true;
+              useSc=false;
+              ytPlayer.playVideo();
+            }
           },
           onStateChange:(e)=>{
             if(e.data===YT.PlayerState.BUFFERING){
@@ -864,7 +1009,25 @@
           }
         }
       });
+    }
+
+    window.onYouTubeIframeAPIReady=function(){
+      createYtPlayer();
     };
+
+    function ensureYtApi(){
+      if(window.YT&&YT.Player){
+        createYtPlayer();
+        return;
+      }
+      if(ytApiLoaded)return;
+      ytApiLoaded=true;
+      const s=document.createElement('script');
+      s.src='https://www.youtube.com/iframe_api';
+      document.body.appendChild(s);
+    }
+
+    if(ytId)ensureYtApi();
 
     function setPlayState(state){
       if(state==='loading'){
@@ -901,33 +1064,47 @@
       useSc=true;
       useYt=false;
       stopYtProgressLoop();
-      if(!scPlayer)initScWidget();
-      if(scPlayer&&scReady){
+      if(scPlayer&&scReady&&scLoadedUrl===scUrl){
         scPlayer.play();
       }else{
-        pendingScPlay=true;
+        initScWidget(scUrl,true);
       }
       return true;
     }
 
     function goYt(){
+      if(!ytId)return false;
+      useYt=true;
+      useSc=false;
       if(ytPlayer&&ytReady){
-        useYt=true;
-        useSc=false;
         ytPlayer.playVideo();
-      }else if(ytId){
-        setTimeout(startPlay,300);
-      }else if(scUrl){
-        goSc();
       }else{
-        setPlayState('paused');
-        showToast('No playable stream in link');
+        pendingYtPlay=true;
+        ensureYtApi();
       }
+      return true;
     }
 
     function fallbackPlay(){
-      if(scUrl)goSc();
-      else goYt();
+      if(scUrl){
+        goSc();
+        return;
+      }
+      if(ytId){
+        goYt();
+        return;
+      }
+      setPlayState('loading');
+      autoResolveTrack().then((kind)=>{
+        if(kind==='sc'&&scUrl){
+          goSc();
+        }else if(kind==='yt'&&ytId){
+          goYt();
+        }else{
+          setPlayState('paused');
+          showToast('No playable stream in link');
+        }
+      });
     }
 
     function startPlay(){
@@ -942,21 +1119,22 @@
             hlsInstance.loadSource(directStream);
             hlsInstance.attachMedia(audio);
             hlsInstance.on(Hls.Events.MANIFEST_PARSED,()=>{
-              audio.play().then(()=>setPlayState('playing')).catch(()=>fallbackPlay());
+              audio.play().then(()=>setPlayState('playing')).catch(()=>{directStream='';fallbackPlay()});
             });
             hlsInstance.on(Hls.Events.ERROR,(ev,data)=>{
               if(data&&data.fatal){
                 hlsInstance.destroy();
                 hlsInstance=null;
+                directStream='';
                 fallbackPlay();
               }
             });
           }else{
-            audio.play().then(()=>setPlayState('playing')).catch(()=>fallbackPlay());
+            audio.play().then(()=>setPlayState('playing')).catch(()=>{directStream='';fallbackPlay()});
           }
         }else{
           if(!audio.src)audio.src=directStream;
-          audio.play().then(()=>setPlayState('playing')).catch(()=>fallbackPlay());
+          audio.play().then(()=>setPlayState('playing')).catch(()=>{directStream='';fallbackPlay()});
         }
       }else{
         fallbackPlay();
@@ -966,8 +1144,9 @@
     function stopPlay(){
       stopYtProgressLoop();
       pendingScPlay=false;
+      pendingYtPlay=false;
       if(useSc&&scPlayer)scPlayer.pause();
-      else if(useYt&&ytPlayer)ytPlayer.pauseVideo();
+      else if(useYt&&ytPlayer&&ytPlayer.pauseVideo)ytPlayer.pauseVideo();
       else audio.pause();
       setPlayState('paused');
     }
@@ -1050,7 +1229,7 @@
     audio.addEventListener('playing',()=>{if(!useYt&&!useSc)setPlayState('playing')});
     audio.addEventListener('pause',()=>{if(!useYt&&!useSc)setPlayState('paused')});
     audio.addEventListener('ended',()=>{if(!isRepeat&&!useYt&&!useSc)setPlayState('paused')});
-    audio.addEventListener('error',()=>fallbackPlay());
+    audio.addEventListener('error',()=>{directStream='';fallbackPlay()});
 
     audio.addEventListener('loadedmetadata',()=>{
       if(audio.duration&&!isNaN(audio.duration))setDurationUI(audio.duration);
