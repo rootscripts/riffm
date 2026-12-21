@@ -330,19 +330,38 @@ footer a:hover{color:var(--text)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.sw>span{opacity:1;transform:none}}
 </style>
 
-<style id="patch-v6">
+<style id="patch-v7">
 body{background:#fbfaff}
 .site-bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.hero-bg{background:transparent!important;inset:0 0 36px 0!important}
+.hero{padding:106px 0 0}
+.row{margin-top:22px}
+.chips{margin-top:12px}
+.hero .note{margin-top:10px}
+.stage{margin:24px auto 0}
+.links{background:rgba(24,18,48,.48)!important;border:1px solid rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(14px) saturate(140%)!important;backdrop-filter:blur(14px) saturate(140%)!important}
+.top .btn:not(.main){background:rgba(24,18,48,.48)!important;border:1px solid rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(14px) saturate(140%)!important;backdrop-filter:blur(14px) saturate(140%)!important}
+.top .btn:not(.main):hover{background:rgba(36,28,70,.62)!important}
+.top.scrolled{background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:blur(14px) saturate(140%)!important;backdrop-filter:blur(14px) saturate(140%)!important}
+.top.scrolled .links,.top.scrolled .btn:not(.main){background:rgba(244,242,250,.82)!important;border-color:rgba(14,13,18,.075)!important;color:var(--text)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.top.scrolled .btn:not(.main):hover{background:var(--soft-2)!important}
 .dl{background:rgba(241,238,251,.55)}
-.card,.fc,.q,.soc-card{background:rgba(244,242,250,.84)}
+.dl .head{margin-bottom:34px}
+.card,.fc:not(.fc-free),.q,.soc-card{background:rgba(244,242,250,.86)}
+.fc-free{background:linear-gradient(125deg,#43357a 0%,#674ec9 60%,#7f64e2 100%)!important;color:#fff!important}
+.fc-free h3{color:#fff!important}
+.fc-free p{color:rgba(255,255,255,.86)!important}
 .q[open]{background:color-mix(in srgb,var(--accent) 10%,rgba(255,255,255,.9))}
-.counters{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:center!important;gap:12px clamp(18px,5vw,48px)!important;min-height:0!important;margin:0 auto 32px!important}
+.counters{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:center!important;gap:12px clamp(20px,5vw,44px)!important;min-height:46px!important;margin:18px auto 0!important}
 .counter{display:none!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center!important;margin:0!important;padding:0!important;transform:none!important;translate:none!important;animation:none!important;flex:0 0 auto!important}
 .counter.show{display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;translate:none!important;animation:fadein .25s ease both!important}
-.counter .counter-num,.counter .odo{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-family:var(--font-head)!important;font-size:clamp(22px,2.4vw,30px)!important;font-weight:700!important;line-height:1.15!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;font-variant-numeric:tabular-nums!important}
-.counter-label{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;margin:5px 0 0!important;padding:0!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important}
-.counter .od,.counter .od-sep{height:1.15em!important;line-height:1.15em!important;-webkit-mask-image:none!important;mask-image:none!important}
-.counter .od-strip span{height:1.15em!important;line-height:1.15em!important}
+.counter .counter-num,.counter .odo{display:inline-flex!important;align-items:center!important;justify-content:center!important;font-family:var(--font-head)!important;font-size:clamp(20px,2vw,26px)!important;font-weight:700!important;line-height:1.12!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;font-variant-numeric:tabular-nums!important}
+.hero .counter .counter-num,.hero .counter .odo{color:#fff!important}
+.counter-label{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;margin:4px 0 0!important;padding:0!important;font-size:12.5px!important;line-height:1.2!important;white-space:nowrap!important}
+.hero .counter-label{color:rgba(255,255,255,.8)!important}
+.hero .counter-label .si,.hero .counter-label .i{color:#e2d9ff!important;width:13px!important;height:13px!important}
+.counter .od,.counter .od-sep{height:1.12em!important;line-height:1.12em!important;-webkit-mask-image:none!important;mask-image:none!important}
+.counter .od-strip span{height:1.12em!important;line-height:1.12em!important}
 @media(max-width:700px){
   body{font-size:15px}
   .top{padding:8px 0}
@@ -350,16 +369,19 @@ body{background:#fbfaff}
   .brand{font-size:17px;gap:7px}
   .logo{width:22px;height:22px}
   .top .btn.main{width:36px;height:36px;padding:0}
-  .hero{padding:86px 0 0}
-  .hero-bg{inset:0 0 38px 0}
-  .hero h1{font-size:clamp(28px,8.2vw,42px);line-height:1.08}
-  .hero .sub{font-size:15px;line-height:1.5;margin-top:14px}
-  .row{flex-direction:column;align-items:stretch;gap:8px;max-width:340px;margin:22px auto 0}
-  .row .btn,.hero .btn.big,.hero .btn:not(.main){width:100%;height:48px;padding:0 20px;font-size:15px;border-radius:999px}
-  .chips{gap:6px;margin-top:14px}
-  .chip{height:34px;padding:0 12px;font-size:13px}
-  .hero .note{font-size:13px;margin-top:12px}
-  .stage{margin-top:26px}
+  .hero{padding:80px 0 0}
+  .hero-bg{inset:0 0 22px 0!important}
+  .hero h1{font-size:clamp(27px,8vw,40px);line-height:1.08}
+  .hero .sub{font-size:14.5px;line-height:1.5;margin-top:12px}
+  .row{flex-direction:column;align-items:stretch;gap:8px;max-width:340px;margin:18px auto 0}
+  .row .btn,.hero .btn.big,.hero .btn:not(.main){width:100%;height:46px;padding:0 20px;font-size:15px;border-radius:999px}
+  .chips{gap:6px;margin-top:12px}
+  .chip{height:32px;padding:0 11px;font-size:12.5px}
+  .hero .note{font-size:12.5px;margin-top:10px}
+  .counters{gap:10px 18px!important;min-height:40px!important;margin:14px auto 0!important}
+  .counter .counter-num,.counter .odo{font-size:clamp(17px,4.8vw,20px)!important}
+  .counter-label{font-size:11px!important;gap:4px!important;margin-top:3px!important}
+  .stage{margin-top:20px}
   .mq{padding:24px 0 0}
   .mq-label{font-size:13px;margin-bottom:14px}
   .mq-set{gap:28px;padding-right:28px}
@@ -393,9 +415,6 @@ body{background:#fbfaff}
   .fc-free{padding:24px 20px}
   .fc-free .btn{width:100%;height:44px}
   .dl{margin-top:52px;padding:52px 0}
-  .counters{gap:10px 18px!important;margin-bottom:24px!important}
-  .counter .counter-num,.counter .odo{font-size:clamp(18px,5vw,22px)!important}
-  .counter-label{font-size:11.5px!important;gap:4px!important;margin-top:4px!important}
   .os-grid{gap:10px}
   .os{flex:1 1 100%;max-width:100%;min-width:0;min-height:0;padding:20px 18px 18px;border-radius:18px}
   .os .alt-slot{min-height:0;margin-top:8px}
@@ -473,6 +492,11 @@ body{background:#fbfaff}
         <div>xattr -cr /Applications/Riff.app<br>xattr -d -r com.apple.quarantine /Applications/Riff.app<br>brew install yt-dlp ffmpeg</div>
         <button class="btn sm sq copy" type="button" title="Copy"><i class="si si-copy" aria-hidden="true"></i></button>
       </div>
+    </div>
+    <div class="counters" id="counters">
+      <div class="counter" id="dlStat"><div class="counter-num" id="numDl"></div><p class="counter-label"><i class="si si-download" aria-hidden="true"></i>downloads</p></div>
+      <div class="counter" id="starStat"><div class="counter-num" id="numStars"></div><p class="counter-label"><i class="si si-star" aria-hidden="true"></i>stars</p></div>
+      <div class="counter" id="subStat"><div class="counter-num" id="numSubs"></div><p class="counter-label"><svg class="i"><use href="#tg"/></svg>subscribers</p></div>
     </div>
     <div class="stage"><img src="https://i.postimg.cc/3Rgq9pds/Group-44.png" alt="Riff on a laptop"></div>
   </div>
@@ -582,11 +606,7 @@ body{background:#fbfaff}
       <p class="lead">Pick your platform and start listening — available for desktop and mobile.</p>
     </div>
 
-    <div class="counters" id="counters">
-      <div class="counter" id="dlStat"><div class="counter-num" id="numDl"></div><p class="counter-label"><i class="si si-download" aria-hidden="true"></i>downloads</p></div>
-      <div class="counter" id="starStat"><div class="counter-num" id="numStars"></div><p class="counter-label"><i class="si si-star" aria-hidden="true"></i>stars</p></div>
-      <div class="counter" id="subStat"><div class="counter-num" id="numSubs"></div><p class="counter-label"><svg class="i"><use href="#tg"/></svg>subscribers</p></div>
-    </div>
+    
 
     <div class="os-grid">
       <div class="os" data-os="win">
@@ -1004,7 +1024,7 @@ function drawHeroBg(force) {
     ctx.drawImage(layer, 0, 0);
   });
 
-  const selectors = ['.hero h1', '.hero .sub', '.hero .row', '.hero .chips', '.hero .note'];
+  const selectors = ['.hero h1', '.hero .sub', '.hero .row', '.hero .chips', '.hero .note', '.hero .counters'];
   const zones = [];
   selectors.forEach(sel => {
     const el = document.querySelector(sel);
@@ -1055,12 +1075,14 @@ function drawHeroBg(force) {
   }
 
   ctx.globalCompositeOperation = "destination-out";
-  const fadeOut = ctx.createLinearGradient(0, h - 170, 0, h);
+  const fadeStart = Math.round(h * 0.56);
+  const fadeOut = ctx.createLinearGradient(0, fadeStart, 0, h);
   fadeOut.addColorStop(0, "rgba(0,0,0,0)");
-  fadeOut.addColorStop(0.65, "rgba(0,0,0,0.68)");
+  fadeOut.addColorStop(0.38, "rgba(0,0,0,0.22)");
+  fadeOut.addColorStop(0.72, "rgba(0,0,0,0.72)");
   fadeOut.addColorStop(1, "rgba(0,0,0,1)");
   ctx.fillStyle = fadeOut;
-  ctx.fillRect(0, h - 170, w, 170);
+  ctx.fillRect(0, fadeStart, w, h - fadeStart);
   ctx.globalCompositeOperation = "source-over";
 }
 
@@ -1531,7 +1553,7 @@ document.querySelectorAll('.copy').forEach(btn => {
 })();
 </script>
 
-<script id="patch-v6-js">
+<script id="patch-v7-js">
 (() => {
   const c = document.getElementById("siteBgCanvas");
   if (!c) return;
