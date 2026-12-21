@@ -436,6 +436,21 @@ body{background:#fbfaff}
   footer nav{justify-content:center;gap:8px 16px}
 }
 </style>
+
+<style id="patch-v8">
+.hero-bg{background:transparent!important}
+.hero:not(:has(.stage)){padding-bottom:108px!important}
+.hero:not(:has(.stage)) .hero-bg{inset:0!important}
+.hero .chips,.hero .note,.hero .counters{position:relative;z-index:2}
+.hero .chip{background:rgba(24,18,48,.28)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important}
+.hero .note{color:rgba(255,255,255,.86)!important}
+.hero .counter .counter-num,.hero .counter .odo{color:#fff!important}
+.hero .counter-label{color:rgba(255,255,255,.86)!important}
+.hero .counter-label .si,.hero .counter-label .i{color:#e6deff!important}
+.fc-free{background:linear-gradient(125deg,#43357a 0%,#674ec9 60%,#7f64e2 100%)!important;color:#fff!important}
+.fc-free h3{color:#fff!important}
+.fc-free p{color:rgba(255,255,255,.86)!important}
+</style>
 </head>
 <body>
 <canvas id="siteBgCanvas" class="site-bg" aria-hidden="true"></canvas>
@@ -904,7 +919,8 @@ function drawHeroBg(force) {
   const rect = bg.getBoundingClientRect();
   const w = Math.max(1, Math.round(rect.width));
   const h = Math.max(1, Math.round(rect.height));
-  if (!force && w === lastHeroW) return;
+  if (!force && w === lastHeroW && Math.abs(h - (window._lastHeroH || 0)) < 12) return;
+  window._lastHeroH = h;
   lastHeroW = w;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1075,11 +1091,18 @@ function drawHeroBg(force) {
   }
 
   ctx.globalCompositeOperation = "destination-out";
-  const fadeStart = Math.round(h * 0.56);
+  const anchorEl = document.querySelector(".hero .counters") || document.querySelector(".hero .note") || document.querySelector(".hero .chips");
+  let fadeStart = Math.round(h * 0.78);
+  if (anchorEl) {
+    const ar = anchorEl.getBoundingClientRect();
+    const bottom = Math.round(ar.bottom - rect.top);
+    fadeStart = Math.max(bottom + 24, Math.round(h * 0.72));
+  }
+  fadeStart = Math.min(Math.max(0, fadeStart), Math.max(0, h - 24));
   const fadeOut = ctx.createLinearGradient(0, fadeStart, 0, h);
   fadeOut.addColorStop(0, "rgba(0,0,0,0)");
-  fadeOut.addColorStop(0.38, "rgba(0,0,0,0.22)");
-  fadeOut.addColorStop(0.72, "rgba(0,0,0,0.72)");
+  fadeOut.addColorStop(0.42, "rgba(0,0,0,0.28)");
+  fadeOut.addColorStop(0.76, "rgba(0,0,0,0.78)");
   fadeOut.addColorStop(1, "rgba(0,0,0,1)");
   ctx.fillStyle = fadeOut;
   ctx.fillRect(0, fadeStart, w, h - fadeStart);
@@ -1624,6 +1647,16 @@ document.querySelectorAll('.copy').forEach(btn => {
     t = setTimeout(draw, 160);
   });
   draw();
+})();
+</script>
+
+<script id="patch-v8-js">
+(() => {
+  if (typeof drawHeroBg !== "function") return;
+  document.addEventListener("riffcount", () => {
+    requestAnimationFrame(() => drawHeroBg(true));
+  });
+  window.addEventListener("load", () => drawHeroBg(true));
 })();
 </script>
 </body>
